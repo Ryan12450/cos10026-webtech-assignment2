@@ -1,0 +1,6906 @@
+/*
+ * File: styles.css
+ * Purpose: Contains all the styles for the Brew & Go Coffee website, including layout, typography, and responsive design.
+ * Author: Hannah, Zhi Hong, Eve, Darren
+ * Date: April 15, 2025
+ */
+
+/* Accessibility class - visually hidden but available to screen readers */
+.visually-hidden {
+  border: 0;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+/* Poppins font for primary text */
+@font-face {
+    font-family: Poppins;
+    src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+}
+  
+/* Amandine font for decorative headings */
+@font-face {
+    font-family: Amandine;
+    font-style: normal;
+    font-weight: normal;
+    src: url('../font/fonnts.com-Amandine_Regular.otf') format('opentype');
+}
+  
+/* Amandine Bold for emphasized headings */
+@font-face {
+    font-family: 'Amandine Bold';
+    font-style: normal;
+    font-weight: bold;
+    src: url('../font/fonnts.com-Amandine_Bold.otf') format('opentype');
+}
+  
+/* =========================
+   Loading Screen Styles
+   ========================= */
+  
+/* Pulse animation for loading text */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+  
+/* Fade-out animation for loading screen */
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+  
+    99% {
+        opacity: 0;
+        visibility: visible;
+    }
+  
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+  
+/* Fade up animation for slide content */
+@keyframes fade-up {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+  
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+  
+/* Keyframes for sliding fact groups in/out */
+@keyframes slide-groups {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+        visibility: visible;
+    }
+  
+    5% {
+        opacity: 1;
+        transform: translateX(0);
+        visibility: visible;
+    }
+  
+    28% {
+        opacity: 1;
+        transform: translateX(0);
+        visibility: visible;
+    }
+  
+    33% {
+        opacity: 0;
+        transform: translateX(30px);
+        visibility: hidden;
+    }
+  
+    66% {
+        opacity: 0;
+        transform: translateX(-30px);
+        visibility: hidden;
+    }
+  
+    100% {
+        opacity: 0;
+        transform: translateX(-30px);
+        visibility: hidden;
+    }
+}
+  
+  
+/* Animation for highlighting active panel */
+@keyframes highlight {
+    0% { box-shadow: 0 0 0 rgb(191 146 86 / 0%); }
+    50% { box-shadow: 0 0 20px rgb(191 146 86 / 50%); }
+    100% { box-shadow: 0 12px 25px rgb(191 146 86 / 15%); }
+}
+  
+  
+/* Keyframes for rotating border */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+  
+    100% {
+        transform: rotate(360deg);
+    }
+}
+  
+/* =========================
+   Profile Info Table Styles
+   ========================= */
+  
+/* Keyframes for shine animation */
+@keyframes shine {
+    to {
+        left: 100%;
+    }
+}
+  
+/* =========================
+    iPad Pro Responsive Design (1024 x 1366)
+    ========================= */
+
+/* Responsive styles for iPad Pro (portrait and landscape) */
+@media only screen and (width >= 1024px) and (width <= 1366px) and (orientation: portrait),
+     only screen and (width >= 1024px) and (width <= 1366px) and (orientation: landscape) {
+     /* Navbar padding for iPad Pro */
+     .navbar {
+          padding: 0 25px;
+     }
+
+     /* Reduce gap between nav links */
+     .nav-links {
+          gap: 15px;
+     }
+
+     /* Minimum width for dropdown menu */
+     .dropdown-content {
+          min-width: 200px;
+     }
+
+     /* Banner title font size adjustment */
+     .banner-title {
+          font-size: 3.5rem;
+     }
+
+     /* Banner description font size adjustment */
+     .banner-description {
+          font-size: 1.2rem;
+     }
+
+     /* Intro container spacing and padding */
+     .intro-container {
+          gap: 80px;
+          padding: 0 40px;
+     }
+
+     /* Containers width for news, promotion, registration */
+     .news-container, .promotion-container, .registration-container {
+          width: 95%;
+     }
+
+     /* Menu items grid for 3 columns and gap */
+     .menu-items {
+          gap: 30px;
+          grid-template-columns: repeat(3, 1fr);
+     }
+
+     /* Item image height for menu */
+     .item-image {
+          height: 200px;
+     }
+
+     /* Menu content padding */
+     .menu-content {
+          padding: 0 30px;
+     }
+
+     /* Registration content gap and width */
+     .registration-content {
+          gap: 30px;
+          width: 95%;
+     }
+
+     /* Benefits card and registration form min width and padding */
+     .benefits-card, .registration-form {
+          min-width: 400px;
+          padding: 40px;
+     }
+
+     /* Event item padding adjustments */
+     .event-item {
+          padding: 25px;
+          padding-left: 65px;
+     }
+
+     /* Gallery grid gap and columns */
+     .gallery-grid {
+          gap: 25px;
+          grid-template-columns: repeat(2, 1fr);
+     }
+
+     /* Promotion card width */
+     .promotion-card {
+          width: 60%;
+     }
+
+     /* Promotion details padding */
+     .promotion-details {
+          padding: 35px 40px;
+     }
+
+     /* Promotion main font size */
+     .promotion-main {
+          font-size: 1.4rem;
+     }
+
+     /* Profile container width */
+     .profile-container {
+          width: 80%;
+     }
+
+     /* Profile image container size */
+     .profile-image-container {
+          height: 220px;
+          width: 220px;
+     }
+
+     /* Member details table width */
+     .member-details-table {
+          width: 90%;
+     }
+
+     /* Styled aside width for iPad */
+     .styled-aside {
+          width: 35vw !important;
+     }
+
+     /* Info layout container column direction */
+     .info-layout-container {
+          flex-direction: column;
+     }
+
+     /* Quick access aside full width and margin */
+     .quick-access-aside {
+          float: none;
+          margin-bottom: 30px;
+          width: 100%;
+     }
+
+     /* Menu aside margin and padding */
+     .menu-aside {
+          margin: 60px auto;
+          padding: 40px;
+     }
+
+     /* Enhancement container max width */
+     .enhancement-container {
+          max-width: 900px;
+     }
+
+     /* Footer container gap */
+     .footer-container {
+          gap: 20px;
+     }
+
+     /* Footer section width */
+     .footer-section {
+          width: 300px;
+     }
+
+     /* Elegant locations max width and padding */
+     .elegant-locations {
+          max-width: 480px;
+          padding: 30px 40px;
+     }
+
+     /* Location heading font size and margin */
+     .location-heading {
+          font-size: 1.8rem;
+          margin-bottom: 25px;
+     }
+
+     /* Elegant pin icon size */
+     .elegant-pin {
+          font-size: 1.1rem;
+          height: 32px;
+          margin-right: 16px;
+          width: 32px;
+     }
+
+     /* Location name font size */
+     .location-name {
+          font-size: 1.1rem;
+     }
+
+     /* Location address and hours font size */
+     .location-address, .location-hours {
+          font-size: 0.9rem;
+     }
+
+     /* Nav links font size and padding */
+     .nav-links a {
+          font-size: 0.95rem;
+          padding: 0.45rem;
+     }
+
+     /* Input container input padding */
+     .input-container input {
+          padding: 14px 16px;
+     }
+
+     /* Lightbox image max size */
+     .lightbox img {
+          max-height: 85vh;
+          max-width: 85vw;
+     }
+     
+     /* Gallery figure frame height */
+     .gallery-figure .figure-frame {
+          height: 250px;
+     }
+}
+
+/* =========================
+    Base Reset and Global Styles
+    ========================= */
+
+/* Universal box-sizing and default cursor/font/margin/padding */
+* {
+     box-sizing: border-box;
+     cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+     font-family: Poppins, sans-serif;
+     margin: 0;
+     padding: 0;
+}
+
+/* Set base background, color, font, and smooth scrolling for html and body */
+html, body {
+     background-color: #f9f5f0;
+     color: #31271d;
+     font-family: Poppins, sans-serif;
+     font-size: 16px;
+     line-height: 1.5;
+     margin: 0;
+     padding: 0;
+     scroll-behavior: smooth;
+}
+
+/* Set pointer cursor for interactive elements */
+button,
+input,
+select,
+textarea,
+a {
+     cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+}
+
+/* Remove default fieldset border and set margin/padding */
+fieldset {
+     border: none;
+     margin: 0 0 1.5rem;
+     padding: 0;
+}
+
+/* Style for legend in forms */
+legend {
+     border-bottom: 1px solid rgb(204 173 145 / 30%);
+     color: #31271d;
+     font-family: 'Amandine Bold', Amandine, cursive;
+     font-size: 1.2rem;
+     margin-bottom: 1rem;
+     padding-bottom: 0.5rem;
+     width: 100%;
+}
+
+/* =========================
+    Loading Screen Styles
+    ========================= */
+
+/* Fullscreen loading overlay */
+.loading-screen {
+     align-items: center;
+     animation: fade-out 1s ease-out 2s forwards;
+     background: #31271d;
+     display: flex;
+     inset: 0;
+     justify-content: center;
+     position: fixed;
+     z-index: 10000;
+}
+
+/* Center loading content vertically and horizontally */
+.loading-container {
+     align-items: center;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+}
+
+/* Loading GIF size and spacing */
+.loading-gif {
+     height: 180px;
+     margin-bottom: 20px;
+     width: 180px;
+}
+
+/* Animated loading text style */
+.loading-text {
+     animation: pulse 1.5s infinite ease-in-out;
+     color: #ccad91;
+     font-family: Amandine, cursive;
+     font-size: 1.8rem;
+     letter-spacing: 1px;
+}
+
+/* =========================
+    Navbar and Navigation Styles
+    ========================= */
+
+/* Navbar container styles */
+.navbar {
+     align-items: center;
+     background-color: transparent;
+     display: flex;
+     justify-content: space-between;
+     padding: 1rem 3rem;
+     position: absolute;
+     top: 0;
+     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+     width: 100%;
+     z-index: 1000;
+}
+
+/* Navigation links container */
+.nav-links {
+     align-items: center;
+     display: flex;
+     gap: 2rem;
+     height: 40px;
+     list-style: none;
+}
+
+/* Dropdown menu parent */
+.dropdown {
+     padding-right: 0.8rem;
+     position: relative;
+}
+
+/* Dropdown menu content styles */
+.dropdown-content {
+     background-color: rgb(30 25 22 / 95%);
+     border: 1px solid rgb(204 173 145 / 15%);
+     border-radius: 3px;
+     box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+     left: 50%;
+     min-width: 220px;
+     opacity: 0;
+     padding: 0.6rem 0;
+     position: absolute;
+     top: 100%;
+     transform: translateY(15px) translateX(-50%);
+     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+     visibility: hidden;
+     z-index: 100;
+}
+
+/* Login button container */
+.login {
+     margin-left: 1rem;
+}
+
+/* =========================
+    Scroll Top Button Styles
+    ========================= */
+
+/* Scroll-to-top button positioning and visibility */
+.scroll-top {
+     bottom: 30px;
+     opacity: 1;
+     position: fixed;
+     right: 30px;
+     transition: opacity 0.3s ease;
+     visibility: visible;
+     z-index: 99;
+}
+
+/* =========================
+    Slider and Banner Styles
+    ========================= */
+
+/* Slider container full viewport */
+.slider-container {
+     height: 100vh;
+     overflow: hidden;
+     position: relative;
+     width: 100%;
+}
+
+/* Slider wrapper */
+.slider {
+     height: 100%;
+     position: relative;
+     width: 100%;
+}
+
+/* Slides container */
+.slides {
+     height: 100%;
+     position: relative;
+     width: 100%;
+}
+
+/* Individual slide absolute positioning */
+.slide {
+     height: 100%;
+     opacity: 1;
+     position: absolute;
+     transform: scale(1);
+     width: 100%;
+}
+
+/* Overlay for slide background gradient */
+.slide-overlay {
+     background: linear-gradient(to bottom,
+     rgb(20 15 10 / 55%),
+     rgb(20 15 10 / 65%) 50%,
+     rgb(20 15 10 / 75%)
+);
+     height: 100%;
+     left: 0;
+     position: absolute;
+     top: 0;
+     width: 100%;
+     z-index: 2;
+}
+
+/* Slide content box with blur and gradient */
+.slide-content {
+     backdrop-filter: blur(1.5px);
+     background: linear-gradient(135deg,
+     rgb(15 10 5 / 5%) 0%,
+     rgb(15 10 5 / 12%) 100%);
+     color: #fff;
+     left: 50%;
+     max-width: 650px;
+     padding: 75px 80px;
+     position: absolute;
+     text-align: center;
+     top: 50%;
+     transform: translate(-50%, -50%);
+     width: 85%;
+     z-index: 3;
+}
+
+/* =========================
+    Banner Styles
+    ========================= */
+
+/* Banner container with fixed height */
+.header {
+     margin-bottom: 0;
+     position: relative;
+     width: 100%;
+}
+
+/* Banner image container */
+.banner-container {
+     height: 450px;
+     overflow: hidden;
+     position: relative;
+     width: 100%;
+}
+
+/* Banner title styling */
+.banner-title {
+     color: #ccad91;
+     font: bold 52px/1.2 Amandine, serif;
+     left: 50%;
+     letter-spacing: 4px;
+     margin: 0;
+     position: absolute;
+     text-shadow: 2px 2px 4px rgb(0 0 0 / 50%);
+     text-transform: uppercase;
+     top: 50%;
+     transform: translate(-50%, -50%);
+     z-index: 2;
+}
+
+/* Banner description styling */
+.banner-description {
+     color: #e2d9c8;
+     font-family: Amandine, serif;
+     font-size: 24px;
+     left: 50%;
+     letter-spacing: 2px;
+     margin: 0;
+     position: absolute;
+     text-align: center;
+     text-shadow: 2px 2px 4px rgb(0 0 0 / 50%);
+     top: 62%;
+     transform: translate(-50%, 0);
+     width: 100%;
+     z-index: 2;
+}
+
+/* =========================
+    Section Titles and Centering
+    ========================= */
+
+/* Main section title style */
+.section-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 2.8rem;
+     font-weight: normal;
+     letter-spacing: 2px;
+     margin-bottom: 25px;
+     text-align: center;
+}
+
+/* Utility class for center alignment */
+.text-center {
+     text-align: center;
+}
+
+/* =========================
+    Buttons and Luxury Button
+    ========================= */
+
+/* Luxury button style for call-to-action */
+.luxury-btn {
+     background-color: transparent;
+     border: 1px solid rgb(204 173 145 / 40%);
+     color: #ccad91;
+     display: inline-block;
+     font-size: 0.7rem;
+     letter-spacing: 3px;
+     margin-top: 2.5rem;
+     overflow: hidden;
+     padding: 0.8rem 2.2rem;
+     position: relative;
+     text-decoration: none;
+     text-transform: uppercase;
+     transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+     z-index: 1;
+}
+
+/* =========================
+    Introduction Section Styles
+    ========================= */
+
+/* Introduction section background and padding */
+.introduction {
+     background-color: #fff;
+     overflow: hidden;
+     padding: 80px 0;
+     position: relative;
+}
+
+/* Intro container flex layout and spacing */
+.intro-container {
+     align-items: center;
+     display: flex;
+     gap: 120px;
+     margin: 0 auto;
+     max-width: 1200px;
+     padding: 0 60px;
+     position: relative;
+     z-index: 2;
+}
+
+/* Intro content padding */
+.intro-content {
+     flex: 1;
+     padding-right: 60px;
+}
+
+/* Intro title style */
+.intro-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 3.4rem;
+     font-weight: normal;
+     letter-spacing: 2.8px;
+     line-height: 1.1;
+     margin-bottom: 35px;
+     margin-left: 100px;
+}
+
+/* Intro separator line and dot styles */
+.intro-separator {
+     align-items: center;
+     display: flex;
+     height: 30px;
+     margin: 0 auto 45px;
+     position: relative;
+     width: 160px;
+}
+
+.intro-separator-line-left {
+     left: 0;
+}
+
+.intro-separator-line-right {
+     right: 0;
+}
+
+.intro-separator-line-left,
+.intro-separator-line-right {
+     background-color: #bf9256;
+     height: 1px;
+     opacity: 0.8;
+     position: absolute;
+     top: 50%;
+     width: 70px;
+}
+
+.intro-separator-dot {
+     background-color: #ccad91 !important;
+     border-radius: 50% !important;
+     height: 6px !important;
+     left: 50% !important;
+     opacity: 0.9 !important;
+     position: absolute !important;
+     top: 50% !important;
+     transform: translate(-50%, -50%) !important;
+     width: 6px !important;
+}
+
+/* Intro text style */
+.intro-text {
+     color: #433428;
+     font-family: Poppins, sans-serif;
+     font-size: 1.05rem;
+     font-weight: 300;
+     letter-spacing: 0.5px;
+     line-height: 2.2;
+     margin-bottom: 38px;
+     text-align: justify;
+}
+
+/* Intro images container and positioning */
+.intro-images-container {
+     flex: 1;
+     height: 650px;
+     margin-top: 20px;
+     position: relative;
+}
+
+/* Intro image box styling */
+.intro-image {
+     border: 5px solid #fff;
+     box-shadow: 0 15px 30px rgb(0 0 0 / 15%);
+     height: 380px;
+     overflow: hidden;
+     position: absolute;
+     transition: box-shadow 0.8s ease, transform 0.5s ease;
+     transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+     transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+     width: 75%;
+     z-index: 1;
+}
+
+/* Left intro image positioning */
+.intro-image-left {
+     left: 0;
+     top: 0;
+     transform: rotate(-1deg);
+     z-index: 2;
+}
+
+/* Right intro image positioning */
+.intro-image-right {
+     bottom: 0;
+     right: 0;
+     transform: rotate(1deg);
+     z-index: 1;
+}
+
+/* =========================
+    News Section Styles
+    ========================= */
+
+/* News section background and padding */
+.news-section {
+     background-color: #f9f5f0;
+     overflow: hidden;
+     padding: 80px 0 60px;
+     position: relative;
+}
+
+/* News container max width and padding */
+.news-container {
+     margin: 0 auto;
+     max-width: 1200px;
+     padding: 0 25px;
+}
+
+/* News title style */
+.news-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 3.2rem;
+     font-weight: normal;
+     letter-spacing: 1px;
+     margin-bottom: 40px;
+     text-align: center;
+}
+
+/* News grid layout for items */
+.news-grid {
+     display: grid;
+     gap: 30px;
+     grid-gap: 30px;
+     grid-template-columns: repeat(3, 1fr);
+     margin-top: 40px;
+}
+
+/* News item card style */
+.news-item {
+     background-color: #fff;
+     box-shadow: 0 10px 20px rgb(0 0 0 / 10%);
+     display: flex;
+     flex-direction: column;
+     overflow: hidden;
+     position: relative;
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
+     transition: all 0.3s ease;
+     transition: all 0.3s ease;
+}
+
+/* News image container */
+.news-image {
+     height: 300px;
+     overflow: hidden;
+     position: relative;
+}
+
+/* News date badge style */
+.news-date {
+     align-items: center;
+     background-color: rgb(49 39 29 / 90%);
+     border-right: 3px solid #bf9256;
+     box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
+     color: #f9f5f0;
+     display: flex;
+     flex-direction: column;
+     left: 0;
+     padding: 15px 20px;
+     position: absolute;
+     top: 20px;
+     transition: transform 0.4s ease;
+     z-index: 2;
+}
+
+/* News month style */
+.news-month {
+     color: #bf9256;
+     font-size: 0.75rem;
+     font-weight: 600;
+     letter-spacing: 2px;
+     margin-bottom: 4px;
+     text-transform: uppercase;
+}
+
+/* News day style */
+.news-day {
+     font-family: Amandine, cursive;
+     font-size: 1.8rem;
+     font-weight: 300;
+     line-height: 1;
+     margin-bottom: 4px;
+}
+
+/* News year style */
+.news-year {
+     color: rgb(249 245 240 / 70%);
+     font-size: 0.75rem;
+     font-weight: 400;
+     letter-spacing: 1px;
+}
+
+/* News content box */
+.news-content {
+     background-color: #fff;
+     display: flex;
+     flex-direction: column;
+     flex-grow: 1;
+     padding: 40px 35px;
+     position: relative;
+     z-index: 2;
+}
+
+/* News item title style */
+.news-item-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.4rem;
+     font-weight: 400;
+     letter-spacing: 0.5px;
+     line-height: 1.4;
+     margin-bottom: 20px;
+     padding-bottom: 20px;
+     position: relative;
+}
+
+/* News text style */
+.news-text {
+     color: #5a4d41;
+     font-size: 0.95rem;
+     font-weight: 300;
+     hyphens: auto;
+     line-height: 1.8;
+     text-align: justify;
+}
+
+/* =========================
+    Promotion Section Styles
+    ========================= */
+
+/* Promotion section background and padding */
+.promotion-section {
+     background-color: #31271d;
+     overflow: hidden;
+     padding: 120px 0;
+     position: relative;
+}
+
+/* Promotion container max width and padding */
+.promotion-container {
+     margin: 0 auto;
+     max-width: 1200px;
+     padding: 0 40px;
+     position: relative;
+     z-index: 2;
+}
+
+/* Promotion content flex column */
+.promotion-content {
+     align-items: center;
+     display: flex;
+     flex-direction: column;
+}
+
+/* Promotion title style */
+.promotion-title {
+     color: #ccad91;
+     font-family: Amandine, cursive;
+     font-size: 3.2rem;
+     letter-spacing: 1px;
+     margin-bottom: 40px;
+     text-align: center;
+}
+
+/* Promotion wrapper flex layout */
+.promotion-wrapper {
+     align-items: center;
+     display: flex;
+     justify-content: space-between;
+     margin-top: 45px;
+     padding-bottom: 40px;
+     position: relative;
+     width: 100%;
+}
+
+/* Coffee image positioning in promotion */
+.coffee-image {
+     display: flex;
+     height: auto;
+     justify-content: flex-end;
+     max-width: 40%;
+     position: absolute;
+     right: 12%;
+     top: 50%;
+     transform: translateY(-50%);
+     z-index: 3;
+}
+
+/* Promotion card style */
+.promotion-card {
+     background-color: rgb(161 110 83 / 90%);
+     border: 1px solid rgb(204 173 145 / 30%);
+     border-radius: 20px;
+     box-shadow: 0 30px 60px rgb(0 0 0 / 25%);
+     margin-left: 5%;
+     margin-right: auto;
+     margin-top: 0;
+     max-width: 600px;
+     overflow: hidden;
+     position: relative;
+     transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.4s, box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.4s;
+     width: 55%;
+}
+
+/* Promotion details box */
+.promotion-details {
+     display: flex;
+     flex-direction: column;
+     padding: 40px 50px;
+     position: relative;
+}
+
+/* Promotion subtitle style */
+.promotion-subtitle {
+     color: #f2f1ef;
+     font-family: Poppins, sans-serif;
+     font-size: 1.6rem;
+     font-weight: 700;
+     letter-spacing: 1.5px;
+     margin-bottom: 40px;
+     margin-top: 0;
+     text-transform: uppercase;
+}
+
+/* Promotion message margin */
+.promotion-message {
+     margin-bottom: 30px;
+}
+
+/* Promotion main text style */
+.promotion-main {
+     color: #f2f1ef;
+     font-family: Poppins, sans-serif;
+     font-size: 1.6rem;
+     letter-spacing: 0.5px;
+     line-height: 1.2;
+     margin-bottom: 15px;
+     white-space: normal;
+}
+
+/* Promotion condition style */
+.promotion-condition {
+     color: #e2d9c8;
+     font-family: Poppins, sans-serif;
+     font-size: 1.3rem;
+     font-weight: 300;
+     line-height: 1.4;
+     margin-top: 10px;
+}
+
+/* Promotion location info */
+.promotion-location {
+     align-items: center;
+     color: #f2f1ef;
+     display: flex;
+     font-family: Poppins, sans-serif;
+     font-size: 0.8rem;
+     letter-spacing: 0.5px;
+     margin-bottom: 35px;
+     opacity: 0.9;
+}
+
+/* Location icon in promotion */
+.location-icon {
+     align-items: center;
+     border: 1px solid #ccad91;
+     border-radius: 50%;
+     display: flex;
+     height: 18px;
+     justify-content: center;
+     margin-right: 12px;
+     overflow: hidden;
+     position: relative;
+     width: 18px;
+}
+
+/* Animated dot for location icon */
+.icon-dot {
+     animation: pulse 2s infinite ease-in-out;
+     background-color: #ccad91;
+     border-radius: 50%;
+     box-shadow: 0 0 4px rgb(204 173 145 / 50%);
+     display: block;
+     height: 6px;
+     position: relative;
+     width: 6px;
+}
+
+/* Promotion validity info */
+.promotion-validity {
+     align-items: center;
+     border-top: 1px solid rgb(204 173 145 / 30%);
+     color: #e2d9c8;
+     display: flex;
+     font-family: Poppins, sans-serif;
+     font-size: 0.8rem;
+     letter-spacing: 0.5px;
+     margin-top: auto;
+     opacity: 0.9;
+     padding-top: 22px;
+}
+
+/* Validity label style */
+.validity-label {
+     font-weight: 400;
+     margin-right: 8px;
+     opacity: 0.8;
+}
+
+/* Validity date style */
+.validity-date {
+     color: #f2f1ef;
+     font-weight: 600;
+}
+
+/* =========================
+    Registration Section Styles
+    ========================= */
+
+/* Registration section background and centering */
+.registration-section {
+     background-color: #f9f5f0;
+     display: flex;
+     justify-content: center;
+     padding: 60px 0 100px;
+     width: 100%;
+}
+
+/* Registration container flex column */
+.registration-container {
+     align-items: center;
+     display: flex;
+     flex-direction: column;
+     margin: 0 auto;
+     max-width: 2000px;
+     padding: 0;
+     width: 100%;
+}
+
+/* Transition for intro images and news item title underline */
+.intro-image,
+.intro-image img,
+.news-item-title::after {
+     transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Registration content flex row and spacing */
+.registration-content {
+     align-items: stretch;
+     display: flex;
+     flex-direction: row;
+     gap: 50px;
+     justify-content: center;
+     margin-left: auto;
+     margin-right: auto;
+     margin-top: 40px;
+     max-width: 2000px;
+     padding: 0;
+     width: 90%;
+}
+
+/* Benefits card style for registration */
+.benefits-card {
+     background: linear-gradient(to bottom, #fff, #faf7f2);
+     background-color: #fff;
+     border: 1px solid rgb(191 146 86 / 15%);
+     border-radius: 6px;
+     box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     min-width: 450px;
+     padding: 50px;
+     width: 45%;
+}
+
+/* Registration form style */
+.registration-form {
+     background-color: #fff;
+     border: 1px solid rgb(204 173 145 / 15%);
+     border-radius: 8px;
+     box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
+     box-shadow: 0 8px 25px rgb(0 0 0 / 8%), 0 0 0 1px rgb(191 146 86 / 8%), 0 15px 35px rgb(191 146 86 / 5%);
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     min-width: 450px;
+     overflow: hidden;
+     padding: 50px;
+     position: relative;
+     width: 45%;
+}
+
+/* Benefits and form title styles */
+.benefits-title,
+.form-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 2rem;
+     letter-spacing: 0.5px;
+     margin-bottom: 15px;
+     text-align: center;
+}
+
+/* Login subtitle margin */
+.login-subtitle {
+     margin-bottom: 40px;
+     margin-top: -15px;
+}
+
+/* Form subtitle and login subtitle style */
+.form-subtitle, .login-subtitle {
+     color: #8a7968;
+     font-size: 0.95rem;
+     letter-spacing: 0.5px;
+     line-height: 1.5;
+     margin-bottom: 30px;
+     text-align: center;
+}
+
+/* Forgot password link style */
+.forgot-password {
+     color: #bf9256;
+     display: block;
+     font-size: 0.8rem;
+     margin-top: 10px;
+     text-align: right;
+     text-decoration: none;
+     transition: all 0.2s ease;
+}
+  
+/* =========================
+    Registration Benefits Grid
+    ========================= */
+
+/* Grid layout for benefits in registration section */
+.benefits-grid {
+     display: grid;
+     flex: 1;
+     gap: 25px;
+     grid-gap: 25px;
+     grid-template-columns: 1fr;
+     margin: 40px 0;
+}
+
+/* Individual benefit item row */
+.benefit-item {
+     align-items: center;
+     border-bottom: 1px solid rgb(191 146 86 / 15%);
+     display: flex;
+     gap: 20px;
+     margin-bottom: 5px;
+     padding-bottom: 28px;
+     position: relative;
+}
+
+/* Icon for each benefit */
+.benefit-icon {
+     align-items: center;
+     background: linear-gradient(135deg, rgb(191 146 86 / 10%), rgb(204 173 145 / 5%));
+     background-color: rgb(204 173 145 / 5%);
+     border-radius: 50%;
+     box-shadow: 0 3px 8px rgb(191 146 86 / 10%);
+     color: #bf9256;
+     display: flex;
+     flex-shrink: 0;
+     font-size: 1.4rem;
+     height: 55px;
+     justify-content: center;
+     margin-right: 5px;
+     width: 55px;
+}
+
+/* Benefit details text container */
+.benefit-details {
+     padding-left: 5px;
+}
+
+/* =========================
+    Registration Testimonials
+    ========================= */
+
+/* Testimonial card style */
+.testimonial {
+     background: linear-gradient(135deg, rgb(204 173 145 / 5%), rgb(204 173 145 / 2%));
+     background-color: rgb(204 173 145 / 2%);
+     border-left: 3px solid #bf9256;
+     border-radius: 6px;
+     box-shadow: 0 3px 10px rgb(0 0 0 / 3%), 0 0 20px rgb(191 146 86 / 8%);
+     margin-top: auto;
+     padding: 30px;
+     position: relative;
+}
+
+/* Author name in testimonial */
+.testimonial-author {
+     color: #bf9256;
+     font-family: Poppins, sans-serif;
+     font-size: 0.85rem;
+     margin-top: 15px;
+     text-align: right;
+     text-align: center;
+}
+
+/* =========================
+    Registration Form Styles
+    ========================= */
+
+/* Form group spacing */
+.form-group {
+     margin-bottom: 30px;
+}
+
+/* Container for input and label (floating label) */
+.input-container {
+     margin-bottom: 12px;
+     position: relative;
+}
+
+/* Password info/help text */
+.password-info {
+     color: rgb(191 146 86 / 70%);
+     display: block;
+     font-size: 0.7rem;
+     font-style: italic;
+     margin-left: 2px;
+     margin-top: 8px;
+}
+
+/* Checkbox group in form */
+.form-checkbox {
+     align-items: center;
+     display: flex;
+     gap: 12px;
+     margin: 35px 0;
+}
+
+/* Link to terms and conditions */
+.terms-link {
+     border-bottom: 1px solid rgb(191 146 86 / 40%);
+     color: #bf9256;
+     font-weight: 500;
+     padding: 0 2px;
+     text-decoration: none;
+     transition: all 0.2s ease;
+}
+
+/* Actions row for submit/reset buttons */
+.form-actions {
+     display: flex;
+     gap: 20px;
+     justify-content: space-between;
+     margin-top: 40px;
+}
+
+/* Submit button style */
+.submit-btn {
+     background: linear-gradient(135deg, #bf9256, #d5b78f);
+     border: none;
+     box-shadow: 0 4px 10px rgb(191 146 86 / 20%);
+     color: #FFF;
+     cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+     flex: 1;
+     font-weight: 700;
+     letter-spacing: 1px;
+     position: relative;
+     text-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+     text-transform: uppercase;
+}
+
+/* Reset button style */
+.reset-btn {
+     background-color: transparent;
+     border: 1px solid rgb(191 146 86 / 30%);
+     color: #31271d;
+     font-weight: 500;
+     padding: 14px 24px;
+     transition: all 0.3s ease;
+}
+
+/* Shared button styles for submit and reset */
+.submit-btn, .reset-btn {
+     border-radius: 6px;
+     font-size: 0.9rem;
+     padding: 14px 28px;
+     transition: all 0.3s ease;
+}
+
+/* Login form container */
+.login-form {
+     display: flex;
+     flex-direction: column;
+}
+
+/* Footer for login/register form */
+.login-footer {
+     border-top: 1px solid rgb(191 146 86 / 10%);
+     margin-top: 40px;
+     padding-top: 20px;
+     text-align: center;
+}
+
+/* Register link in login form */
+.register-link {
+     color: #bf9256;
+     font-weight: 500;
+     text-decoration: none;
+     transition: all 0.2s ease;
+}
+
+/* =========================
+    Terms Popup Styles
+    ========================= */
+
+/* Overlay for terms popup */
+.terms-popup {
+     align-items: center;
+     background-color: rgb(0 0 0 / 70%);
+     display: none;
+     height: 100%;
+     justify-content: center;
+     left: 0;
+     opacity: 0;
+     position: fixed;
+     top: 0;
+     transition: opacity 0.3s ease;
+     width: 100%;
+     z-index: 2000;
+}
+
+/* Popup content box */
+.terms-popup-content {
+     background: #fff;
+     border: 1px solid rgb(191 146 86 / 20%);
+     border-radius: 8px;
+     box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
+     max-height: 80vh;
+     max-width: 600px;
+     overflow: hidden;
+     position: relative;
+     transform: translateY(20px);
+     transition: transform 0.4s ease;
+     width: 90%;
+}
+
+/* Header of the terms popup */
+.terms-popup-header {
+     align-items: center;
+     background: linear-gradient(135deg, #f9f5f0, #f5f0e8);
+     border-bottom: 1px solid rgb(191 146 86 / 15%);
+     display: flex;
+     justify-content: space-between;
+     padding: 20px 25px;
+}
+
+/* Title in the terms popup */
+.terms-popup-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.6rem;
+     margin: 0;
+}
+
+/* Close button for terms popup */
+.terms-popup-close {
+     background: transparent;
+     border: none;
+     border-radius: 50%;
+     color: #ccad91;
+     cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+     font-size: 1.8rem;
+     height: 30px;
+     line-height: 30px;
+     padding: 0;
+     position: absolute;
+     right: 15px;
+     text-align: center;
+     text-decoration: none;
+     top: 15px;
+     transition: all 0.3s ease;
+     width: 30px;
+}
+
+/* Body/content area of the terms popup */
+.terms-popup-body {
+     max-height: calc(80vh - 70px);
+     overflow-y: auto;
+     padding: 25px;
+}
+
+/* Footer with accept button in terms popup */
+.terms-popup-footer {
+     background: linear-gradient(135deg, #f9f5f0, #f5f0e8);
+     border-top: 1px solid rgb(191 146 86 / 15%);
+     padding: 15px 25px;
+     text-align: right;
+}
+
+/* Accept button in terms popup */
+.terms-popup-accept {
+     background: linear-gradient(135deg, #bf9256, #d5b78f);
+     border: none;
+     border-radius: 4px;
+     color: white;
+     cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+     font-size: 0.9rem;
+     font-weight: 600;
+     padding: 10px 20px;
+     transition: all 0.3s ease;
+}
+
+/* =========================
+    Registration FAQ & Help
+    ========================= */
+
+/* FAQ section in registration form */
+.form-faq {
+     border-top: 1px solid rgb(191 146 86 / 10%);
+     margin-top: 40px;
+     padding-top: 30px;
+}
+
+/* FAQ title */
+.faq-title {
+     color: #31271d;
+     font-size: 1.1rem;
+     font-weight: 600;
+     margin-bottom: 20px;
+     text-align: center;
+}
+
+/* Individual FAQ item */
+.faq-item {
+     background-color: rgb(249 245 240 / 50%);
+     border-left: 3px solid #bf9256;
+     border-radius: 6px;
+     margin-bottom: 20px;
+     padding: 15px;
+}
+
+/* Help/info box in registration form */
+.form-help {
+     background-color: rgb(249 245 240 / 30%);
+     border-radius: 6px;
+     margin-top: 30px;
+     padding: 20px;
+     text-align: center;
+}
+
+/* Help and login links in form */
+.help-link, .login-link {
+     border-bottom: 1px solid transparent;
+     color: #bf9256;
+     font-weight: 500;
+     text-decoration: none;
+     transition: all 0.2s ease;
+}
+
+/* =========================
+    Activities Section Layout
+    ========================= */
+
+/* Main container for activities section */
+.activities-container {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 40px;
+     margin: 60px auto;
+     max-width: 1200px;
+     padding: 0 20px;
+}
+
+/* Main content area in activities section */
+.activities-content {
+     box-sizing: border-box;
+     flex: 1;
+     padding-left: 5%;
+     padding-right: 5%;
+}
+
+/* Section wrapper for activities */
+.activities-section {
+     margin-bottom: 80px;
+     position: relative;
+}
+
+/* Section intro/description text */
+.section-intro {
+     color: #5a4d41;
+     font-family: Poppins, sans-serif;
+     font-size: 1.05rem;
+     letter-spacing: 0.3px;
+     line-height: 1.8;
+     margin-bottom: 30px;
+}
+
+/* =========================
+    References Section
+    ========================= */
+
+/* References section spacing */
+.references-section {
+     margin-bottom: 60px;
+}
+
+/* =========================
+    Events & Gallery Styles
+    ========================= */
+
+/* Figure for event image and caption */
+.events-figure {
+     margin: 40px auto;
+     max-width: 535px;
+     position: relative;
+}
+
+/* Frame for event/gallery images */
+.figure-frame {
+     border-radius: 8px;
+     box-shadow: 0 15px 25px rgb(0 0 0 / 10%);
+     overflow: hidden;
+     position: relative;
+}
+
+/* Highlighted events section */
+.events-highlight {
+     margin-bottom: 50px;
+}
+
+/* Ordered list for events */
+.events-ol {
+     counter-reset: event-counter;
+     list-style: none;
+     padding: 0;
+}
+
+/* Individual event item */
+.event-item {
+     background-color: #fff;
+     border-left: 3px solid #ccad91;
+     border-radius: 8px;
+     box-shadow: 0 6px 15px rgb(0 0 0 / 5%);
+     padding: 30px;
+     padding-left: 70px;
+     position: relative;
+     transition: transform 0.3s ease, box-shadow 0.3s ease, border-left-color 0.3s ease; /* Added border-left-color */
+}
+
+/* Event title */
+.event-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.4rem;
+     letter-spacing: 0.5px;
+     margin-bottom: 15px;
+}
+
+/* Event description text */
+.event-description {
+     color: #5a4d41;
+     font-family: Poppins, sans-serif;
+     font-size: 0.95rem;
+     line-height: 1.7;
+     margin-bottom: 20px;
+}
+
+/* Event details row (date, location, etc.) */
+.event-details {
+     color: #8a7968;
+     display: flex;
+     font-family: Poppins, sans-serif;
+     font-size: 0.85rem;
+     gap: 20px;
+}
+
+/* Event location info */
+.event-location {
+     align-items: center;
+     display: flex;
+     gap: 8px;
+}
+
+/* Gallery section for events */
+.events-gallery {
+     margin-top: 50px;
+}
+
+/* Gallery section title */
+.gallery-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.6rem;
+     letter-spacing: 1px;
+     margin-bottom: 30px;
+     text-align: center;
+}
+
+/* Grid layout for gallery images */
+.gallery-grid {
+     display: grid;
+     gap: 30px;
+     grid-gap: 30px;
+     grid-template-columns: repeat(2, 1fr);
+}
+
+/* Individual gallery figure */
+.gallery-figure {
+     margin: 0;
+}
+
+/* =========================
+    Aside Card Styles
+    ========================= */
+
+/* Card style for aside (sidebar) */
+.aside-card {
+     background-color: #fff;
+     border-radius: 8px;
+     box-shadow: 0 6px 15px rgb(0 0 0 / 5%);
+     margin-bottom: 20px;
+     margin-top: 20px;
+     padding: 30px;
+     padding-bottom: 41px;
+     padding-top: 41px;
+     transition: all 0.3s ease;
+     width: 100%;
+}
+
+/* Title in aside card */
+.aside-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.4rem;
+     margin-bottom: 25px;
+     padding-bottom: 15px;
+     position: relative;
+     text-align: center;
+}
+
+/* =========================
+    Centered Section Styles
+    ========================= */
+
+/* Centered section wrapper */
+.centered-section {
+     margin-left: auto;
+     margin-right: auto;
+     max-width: 900px;
+}
+
+/* Container for highlights in center */
+.center-highlights-container {
+     background-color: #f9f5f0;
+     border-bottom: 1px solid rgb(191 146 86 / 10%);
+     border-top: 1px solid rgb(191 146 86 / 10%);
+     box-shadow: 0 0 30px rgb(0 0 0 / 3%) inset;
+     margin: 0;
+     padding: 80px 0;
+     position: relative;
+     width: 100%;
+}
+
+/* Styled aside for highlights or sidebar */
+.styled-aside {
+     background-color: #faf7f2;
+     border: 3px solid #a16e53;
+     border-radius: 10px;
+     box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+     display: flex;
+     flex-direction: column;
+     float: right;
+     height: auto;
+     justify-content: center;
+     margin-left: 20px;
+     margin-top: 0;
+     padding: 20px;
+     position: relative;
+     width: 30vw !important;
+}
+
+/* =========================
+    Events Statistics Table
+    ========================= */
+
+/* Container for event statistics */
+.events-statistics {
+     margin-top: 60px;
+}
+
+/* Title for statistics section */
+.statistics-title {
+     color: #31271d;
+     font-family: Amandine, cursive;
+     font-size: 1.6rem;
+     letter-spacing: 1px;
+     margin-bottom: 25px;
+     text-align: center;
+}
+
+/* Table for event statistics */
+.statistics-table {
+     background-color: white;
+     border-collapse: collapse;
+     border-radius: 8px;
+     box-shadow: 0 5px 15px rgb(0 0 0 / 8%);
+     margin-bottom: 30px;
+     overflow: hidden;
+     width: 100%;
+}
+
+/* =========================
+    Select & Message Styles
+    ========================= */
+
+/* Custom select dropdowns */
+.state-select, .enquiry-select {
+     appearance: none;
+     background-color: #f9f5f0;
+     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a4a3f' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+     background-position: right 10px center;
+     background-repeat: no-repeat;
+     background-size: 12px;
+     border: 1px solid #ddd;
+     border-radius: 6px;
+     color: #5a4a3f;
+     font-size: 16px;
+     height: 50px;
+     padding: 10px;
+     width: 100%;
+}
+
+/* Hover state for select dropdowns */
+.state-select:hover, .enquiry-select:hover {
+     border-color: #bf9256;
+     box-shadow: 0 0 8px rgb(191 146 86 / 15%);
+     color: #5a4a3f !important; /* Maintain text color on hover */
+     letter-spacing: normal !important; /* Prevent letter spacing from changing */
+}
+
+/* Container for message textarea */
+.message-container {
+     margin-bottom: 20px;
+     position: relative;
+}
+
+/* =========================
+    Enquiry Info & File Upload
+    ========================= */
+
+/* Info box for enquiry section */
+.enquiry-info {
+     background-color: #faf7f2;
+     border-radius: 8px;
+     box-shadow: 0 4px 15px rgb(0 0 0 / 5%);
+     margin-top: 30px;
+     padding: 25px;
+}
+
+/* Custom file upload row */
+.custom-file-upload {
+     align-items: center;
+     display: flex;
+     flex-wrap: wrap;
+     gap: 10px;
+}
+
+/* Hide native file input */
+.file-input {
+     left: -9999px;
+     position: absolute;
+}
+
+/* Label for file upload button */
+.file-label {
+     align-items: center;
+     background: linear-gradient(to right, #bf9256, #d4af7a);
+     border-radius: 6px;
+     box-shadow: 0 2px 5px rgb(191 146 86 / 30%);
+     color: white;
+     cursor: pointer;
+     display: inline-flex;
+     font-weight: 500;
+     padding: 10px 15px;
+     transition: all 0.3s ease;
+}
+
+/* =========================
+    Map & Testimonial Box
+    ========================= */
+
+/* Map container for embedded maps */
+.map-container {
+     border-radius: 8px;
+     margin-top: 30px;
+     overflow: hidden;
+}
+
+/* Testimonial box for user feedback */
+.testimonial-box {
+     background-color: #f9f5f0;
+     border-radius: 8px;
+     box-shadow: 0 4px 15px rgb(0 0 0 / 8%);
+     margin-top: 30px;
+     overflow: hidden;
+     padding: 30px;
+     position: relative;
+}
+
+/* Overlay for testimonial quotes */
+.testimonial-quotes-overlay {
+     height: 100%;
+     left: 0;
+     opacity: 0.05;
+     pointer-events: none;
+     position: absolute;
+     top: 0;
+     width: 100%;
+}
+
+/* Left quote mark in testimonial */
+.testimonial-quote-left {
+     color: #000;
+     font-size: 60px;
+     left: 20px;
+     position: absolute;
+     top: 20px;
+}
+
+/* Right quote mark in testimonial */
+.testimonial-quote-right {
+     bottom: 20px;
+     color: #000;
+     font-size: 60px;
+     position: absolute;
+     right: 20px;
+}
+
+/* Content area in testimonial */
+.testimonial-content {
+     position: relative;
+}
+
+/* Testimonial text */
+.testimonial-text {
+     color: #5a4a3f;
+     font-style: italic;
+     line-height: 1.6;
+     margin-bottom: 15px;
+     text-align: center;
+}
+
+/* =========================
+    File Upload & Message Labels
+    ========================= */
+
+/* Container for file upload field */
+.file-upload-container {
+     margin-bottom: 20px;
+}
+
+/* Label for file upload */
+.file-upload-label {
+     color: #5a4a3f;
+     display: block;
+     font-weight: 500;
+     margin-bottom: 10px;
+}
+
+/* Label for message textarea */
+.message-label {
+     color: #5a4a3f;
+     display: block;
+     font-weight: 500;
+     margin-bottom: 8px;
+}
+
+/* =========================
+    Menu Page & Items
+    ========================= */
+
+/* Main menu page container */
+.menu-page {
+     margin: 0 auto;
+     max-width: 1400px;
+     padding-bottom: 80px;
+     padding-top: 100px;
+}
+
+/* Navigation bar for menu categories */
+.menu-nav {
+     border-bottom: 1px solid rgb(204 173 145 / 20%);
+     margin-bottom: 40px;
+     padding-bottom: 20px;
+     text-align: center;
+}
+
+/* Content area for menu items */
+.menu-content {
+     padding: 0 40px;
+}
+
+/* Title for menu section */
+.menu-title {
+     color: #bf9256;
+     font-family: Amandine, cursive;
+     font-size: 3rem;
+     letter-spacing: 3px;
+     margin-bottom: 60px;
+     text-align: center;
+}
+
+/* Grid layout for menu items */
+.menu-items {
+     display: grid;
+     gap: 40px;
+     grid-gap: 40px;
+     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+     margin-bottom: 60px;
+}
+
+/* Individual menu item card */
+.menu-item {
+     background: #fff;
+     border: 1px solid rgb(204 173 145 / 20%);
+     border-radius: 12px;
+     box-shadow: 0 6px 15px rgb(0 0 0 / 5%);
+     overflow: hidden;
+     position: relative;
+     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Image container for menu item */
+.item-image {
+     border-radius: 8px;
+     box-shadow: 0 4px 10px rgb(0 0 0 / 15%);
+     height: 220px;
+     overflow: hidden;
+     position: relative;
+     transition: all 0.3s ease;
+}
+
+/* Details/content for menu item */
+.item-details {
+     background: #fff;
+     padding: 25px;
+     position: relative;
+}
+
+/* Description text for menu item */
+.description {
+     color: #5a4d41;
+     font-size: 0.95rem;
+     line-height: 1.6;
+     margin-bottom: 18px;
+     min-height: 3.2em;
+}
+
+/* Price row for menu item */
+.price {
+     align-items: center;
+     border-top: 1px dashed rgb(191 146 86 / 20%);
+     color: #bf9256;
+     display: flex;
+     font-size: 1rem;
+     justify-content: space-between;
+     padding-top: 12px;
+}
+
+/* Member price style */
+.member-price {
+     color: #bf9256;
+     font-weight: 600;
+     padding-right: 10px;
+     position: relative;
+}
+
+/* Normal price style */
+.normal-price {
+     color: #bf9256;
+     font-weight: 600;
+}
+  
+/* =========================
+    Lightbox Styles
+    ========================= */
+
+/* Overlay for image lightbox modal */
+.lightbox {
+    align-items: center;
+    background: rgb(0 0 0 / 95%);
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+/* =========================
+    Menu Aside Styles
+    ========================= */
+
+/* Sidebar card for menu info and options */
+.menu-aside {
+    background: linear-gradient(145deg, #fff 0%, #faf7f2 100%);
+    border: 1px solid rgb(191 146 86 / 20%);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgb(0 0 0 / 7%);
+    margin: 70px auto;
+    max-width: 900px;
+    overflow: hidden;
+    padding: 50px;
+    position: relative;
+}
+
+/* =========================
+    Price Table Styles
+    ========================= */
+    
+/* Table for displaying menu prices */
+.price-table {
+    border-collapse: collapse;
+    font-family: Poppins, sans-serif;
+    margin: 15px 0;
+    width: 100%;
+}
+
+/* =========================
+    Options List Styles
+    ========================= */
+
+/* List for menu options (e.g., milk, extras) */
+.options-list {
+    counter-reset: options-counter;
+    list-style: none;
+    margin: 25px 0;
+    padding: 0;
+    position: relative;
+}
+
+/* =========================
+    Tab Control Styles
+    ========================= */
+    
+/* Hide radio/checkbox tab controls for panels */
+.tab-control {
+    display: none;
+}
+
+/* =========================
+    Info Container & Panels
+    ========================= */
+    
+/* Flex container for info panels and aside */
+.info-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Grid layout for info panels */
+.info-content {
+    display: grid;
+    flex: 2;
+    gap: 20px;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    min-height: 400px;
+}
+
+/* Info panel card for each tab content */
+.info-panel {
+    background: linear-gradient(145deg, #fff, #f9f5f0);
+    border: 1px solid rgb(191 146 86 / 10%);
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgb(0 0 0 / 5%);
+    opacity: 0.7;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+    transform: scale(0.95);
+    transition: all 0.3s ease;
+}
+
+/* Content inside each info panel */
+.panel-content {
+    padding: 10px;
+}
+
+/* Panel grid positions for each info type */
+.milk-options-panel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.extra-shot-panel {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.price-legend-panel {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.currency-panel {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* =========================
+    Info Navigation Styles
+    ========================= */
+    
+/* Title for quick access navigation */
+.nav-title {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* List of navigation links for info panels */
+.info-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual navigation link/button for info panels */
+.info-nav-link {
+    background-color: #fff;
+    border: 1px solid rgb(191 146 86 / 10%);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 3%);
+    color: #31271d;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    display: block;
+    font-family: Amandine, cursive;
+    font-size: 1.1rem;
+    overflow: hidden;
+    padding: 15px 20px;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Quick Access Aside Styles
+    ========================= */
+    
+/* Sidebar for quick access to info panels */
+.quick-access-aside {
+    align-self: flex-start;
+    background-color: #f8f4ef;
+    background-color: rgb(191 146 86 / 5%);
+    border-left: 3px solid #bf9256;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 5%);
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    float: right;
+    height: fit-content;
+    padding: 1.5rem;
+    padding: 30px 20px;
+    position: relative;
+    width: 25%;
+    width: 280px;
+}
+
+/* =========================
+    Info Layout Container
+    ========================= */
+
+/* Layout for info panels and aside together */
+.info-layout-container {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: space-between;
+    margin: 70px auto 100px;
+    max-width: 1200px;
+    position: relative;
+}
+
+/* =========================
+    Menu Aside Grid
+    ========================= */
+    
+/* Grid container for menu aside content */
+.menu-aside-grid {
+    flex: 1;
+    margin: 0;
+    padding: 40px;
+    position: relative;
+}
+
+/* =========================
+    Profile Section Styles
+    ========================= */
+
+/* Section for user profile */
+.profile-section {
+    align-items: center;
+    background-color: #f9f5f0;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* Container for profile content */
+.profile-container {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    max-width: 1600px;
+    padding: 0 20px;
+    text-align: center;
+    width: 70%;
+}
+
+/* Profile name heading */
+.profile-name {
+    color: #31271d;
+    display: inline-block;
+    font-family: Amandine, cursive;
+    font-size: 200%;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 40px 0 20px;
+    position: relative;
+    text-align: center;
+}
+
+/* Student ID text in profile */
+.student-id {
+    color: #5a4d41;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+/* Course info text in profile */
+.course-info {
+    color: rgb(161 110 83);
+    font-family: Poppins, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+/* =========================
+    Profile Image Styles
+    ========================= */
+    
+/* Container for profile image with 3D effect */
+.profile-image-container {
+    background: none;
+    border: none;
+    border-radius: 50%;
+    height: 250px;
+    margin: 0 auto 60px;
+    perspective: 1000px;
+    position: relative;
+    width: 250px;
+}
+
+/* Inner wrapper for profile image flip effect */
+.profile-image-inner {
+    cursor: pointer;
+    height: 100%;
+    position: relative;
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    width: 100%;
+}
+
+/* Profile image front face */
+.profile-image {
+    z-index: 2;
+}
+
+/* Profile image front and back faces */
+.profile-image, .profile-image-back {
+    backface-visibility: hidden;
+    background-color: #fff;
+    border: 2px solid #31271d;
+    border-radius: 50%;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    width: 100%;
+}
+
+/* Actual profile image */
+.profile-img {
+    border-radius: 50%;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Profile image back face (flipped) */
+.profile-image-back {
+    transform: rotateY(180deg);
+}
+
+/* =========================
+    Profile Info Table Styles
+    ========================= */
+    
+/* Container for profile info table */
+.profile-info-table-container {
+    clear: both;
+    margin: 40px 0;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* Table for member details in profile */
+.member-details-table {
+    background-color: #fff;
+    border-collapse: separate;
+    border-radius: 12px;
+    border-spacing: 0;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 8%);
+    margin: 0 auto;
+    max-width: 1600px;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* =========================
+    Email Button Styles
+    ========================= */
+    
+/* Container for email button */
+.email-container {
+    display: inline-block;
+    margin: 40px auto;
+}
+
+/* Email button style */
+.email-btn {
+    background: linear-gradient(135deg, #6e4029, #4a2b1c);
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgb(110 64 41 / 30%);
+    color: #FFF;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    display: inline-block;
+    font-family: Poppins, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    overflow: hidden;
+    padding: 14px 28px;
+    position: relative;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Social Links Styles
+    ========================= */
+    
+/* Container for social media links */
+.social-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Individual social media link button */
+.social-link {
+    align-items: center;
+    background: linear-gradient(135deg, #31271d, #4a3c2f);
+    border: 2px solid transparent;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    font-size: 1.2rem;
+    height: 40px;
+    justify-content: center;
+    transition: all 0.3s ease;
+    width: 40px;
+}
+
+/* =========================
+    Footer Styles
+    ========================= */
+    
+/* Main site footer container */
+.site-footer {
+    background-color: #a16e53;
+    border-top: none;
+    box-shadow: 0 -6px 15px rgb(49 39 29 / 8%);
+    padding: 45px 0 15px;
+    position: relative;
+    width: 100%;
+}
+
+/* Container for footer sections */
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+/* Individual footer section/card */
+.footer-section {
+    background-color: transparent;
+    border: 1px solid #bda580;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgb(49 39 29 / 5%);
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    position: relative;
+    transition: all 0.4s ease;
+    width: 320px;
+}
+
+/* Grid for navigation links in footer */
+.footer-nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Footer bottom copyright/info */
+.footer-bottom {
+    margin-top: 5px;
+    padding-top: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Coffee Facts Section
+    ========================= */
+
+/* Section for coffee facts (dark background) */
+.coffee-facts-title {
+    color: #f4f0f0;
+    font-family: Amandine, cursive;
+    font-size: 3rem;
+    font-weight: normal;
+    letter-spacing: 2.5px;
+    line-height: 1.1;
+    margin-bottom: 35px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* =========================
+    Activities CTA Styles
+    ========================= */
+    
+/* Call-to-action card in activities section */
+.activities-cta {
+    background: linear-gradient(135deg, #a16e53, #ccad91);
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgb(161 110 83 / 20%);
+    color: #fff;
+    overflow: hidden;
+    padding: 40px;
+    position: relative;
+    text-align: center;
+}
+
+/* CTA title text */
+.cta-title {
+    color: #fff;
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+}
+
+/* CTA description text */
+.cta-text {
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* CTA button style */
+.cta-button {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    color: #a16e53;
+    display: inline-block;
+    font-family: Poppins, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 14px 30px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Activities Aside Styles
+    ========================= */
+    
+/* Sticky aside for activities (e.g., upcoming events) */
+.activities-aside {
+    align-self: flex-start;
+    position: sticky;
+    top: 50px;
+    width: 30%;
+}
+
+/* List of upcoming events in aside */
+.upcoming-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Icon for each event in upcoming list */
+.event-icon {
+    align-items: center;
+    background-color: rgb(191 146 86 / 8%);
+    border-radius: 50%;
+    color: #a16e53;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    height: 40px;
+    justify-content: center;
+    min-width: 40px; /* Ensures icon is always round */
+    width: 40px;
+}
+
+/* =========================
+    Coffee Facts Section (Dark)
+    ========================= */
+    
+/* Section background for coffee facts */
+.coffee-facts-section {
+    background-color: #31271d;
+    padding: 60px 0;
+}
+
+/* =========================
+    Gallery Acknowledgement Styles
+    ========================= */
+    
+/* Container for gallery acknowledgements */
+.gallery-ack-container {
+    margin: 3rem auto;
+    max-width: 1200px;
+    padding: 20px;
+    width: 90%;
+}
+
+/* Grid for gallery acknowledgement images */
+.gallery-ack-grid {
+    display: grid;
+    gap: 20px;
+    grid-gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Individual gallery acknowledgement item */
+.gallery-ack-item {
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Caption overlay for gallery acknowledgement */
+.gallery-ack-caption {
+    background: rgb(94 63 34 / 80%);
+    bottom: 0;
+    color: #fff;
+    left: 0;
+    padding: 10px;
+    position: absolute;
+    right: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+/* =========================
+    Icon Styles
+    ========================= */
+    
+/* Inline icon style for accessibility */
+.icon[role="img"] {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* =========================
+    Location Section Styles
+    ========================= */
+    
+/* Container for location info */
+.location-container {
+    background: transparent;
+    border-radius: 12px;
+    margin-top: 3rem;
+    overflow: hidden;
+    padding: 2rem 0;
+    position: relative;
+}
+
+/* Card for elegant locations */
+.elegant-locations {
+    background-color: #3c2a21;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 20%);
+    margin: 0 auto;
+    max-width: 600px;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Heading for locations */
+.location-heading {
+    color: #e5c99b;
+    display: inline-block;
+    font-family: Amandine, cursive;
+    font-size: 2.5rem;
+    margin-bottom: 1.8rem;
+    position: relative;
+}
+
+/* Individual location item row */
+.location-item {
+    align-items: center;
+    display: flex;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+/* Pin icon for location */
+.elegant-pin {
+    align-items: center;
+    background-color: #a16e53;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 15%);
+    color: #fff;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    margin-right: 15px;
+    width: 40px;
+}
+
+/* Details for each location */
+.location-details {
+    text-align: left;
+}
+
+/* Location name text */
+.location-name {
+    color: #e5c99b;
+    display: block;
+    font-family: Amandine, cursive;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+/* Address and hours for location */
+.location-address, .location-hours {
+    color: #c9ada7;
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+}
+
+/* Note for special location info */
+.location-note {
+    background-color: #f9f3ea;
+    border-left: 3px solid #8B5A2B;
+    border-radius: 0 4px 4px 0;
+    color: #5c4738;
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+}
+
+/* =========================
+    Enhancements Section Styles
+    ========================= */
+    
+/* Section for enhancements info */
+.enhancements-section {
+    background-color: #f9f5f0;
+    padding: 3rem 0;
+}
+
+/* Container for enhancement cards */
+.enhancement-container {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 1.5rem;
+}
+
+/* Intro text for enhancements */
+.enhancement-intro {
+    color: #5c4738;
+    line-height: 1.6;
+    margin: 0 auto 3rem;
+    max-width: 800px;
+    text-align: center;
+}
+
+/* Card for individual enhancement */
+.enhancement-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Title for enhancement card */
+.enhancement-title {
+    background-color: #8B5A2B;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 1rem 1.5rem;
+}
+
+/* Content area for enhancement card */
+.enhancement-content {
+    padding: 1.5rem;
+}
+
+/* Code block for code samples in enhancements */
+.code-block {
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin: 1rem 0;
+    overflow-x: auto;
+    padding: 1rem;
+}
+
+/* Link for enhancement resources */
+.enhancement-link {
+    border: 2px solid #8B5A2B;
+    border-radius: 4px;
+    color: #8B5A2B;
+    display: inline-block;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Note box for enhancements */
+.enhancement-note {
+    background-color: #f0e8df;
+    border-left: 4px solid #8B5A2B;
+    border-radius: 4px;
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+/* Inline note text */
+.note {
+    color: #8B5A2B;
+    display: block;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+/* =========================
+    Attribution & Acknowledgement Styles
+    ========================= */
+    
+/* Heading for attribution section */
+.attribution-heading {
+    margin: 40px auto 0;
+    max-width: 1200px;
+    text-align: center;
+    width: 90%;
+}
+
+/* Section for acknowledgements */
+.acknowledgement-section {
+    margin-bottom: 60px;
+}
+
+/* Container for acknowledgement content */
+.ack-container {
+    background-color: #fff;
+    border-radius: 12px;
+    border-top: 3px solid #ccad91;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+    margin: 0 auto 60px;
+    max-width: 1200px;
+    padding: 40px 50px;
+    position: relative;
+    width: 90%;
+}
+
+/* Section for each acknowledgement group */
+.ack-section {
+    margin-bottom: 50px;
+    margin-top: 40px;
+    position: relative;
+}
+
+/* Title for acknowledgement section */
+.ack-title {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 2.2rem;
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+    position: relative;
+}
+
+/* Main text for acknowledgement */
+.ack-text {
+    color: #4a4a4a;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 15px 0;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 95%;
+}
+
+/* List of acknowledgement items */
+.ack-list {
+    line-height: 1.6;
+    list-style-type: disc;
+    margin: 15px 0 15px 20px;
+}
+
+/* Subtitle for acknowledgement section */
+.ack-subtitle {
+    color: #bf9256;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 25px 0 15px;
+}
+
+/* Resource section in acknowledgement */
+.ack-resource-section {
+    background-color: #f9f9f9;
+    border-left: 5px solid #ccad91;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 4px 15px rgb(0 0 0 / 3%);
+    margin: 25px 0 35px;
+    padding: 25px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Note for implementation details */
+.implementation-note {
+    background-color: rgb(191 146 86 / 8%);
+    border-left: 3px solid #ccad91;
+    border-radius: 0 4px 4px 0;
+    color: #5a4a3f;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 8px 0 12px;
+    padding: 8px 12px;
+}
+
+/* Footer for acknowledgement section */
+.ack-footer {
+    border-top: 1px solid rgb(191 146 86 / 20%);
+    color: #777;
+    font-size: 0.95rem;
+    margin-top: 60px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* Body background for acknowledgement pages */
+.ack-body {
+    background-color: #f9f5f0;
+}
+
+/* Subtitle for highlights in acknowledgement */
+.highlight-subtitle {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+  
+/* =========================
+    Navbar Logo & Navigation Links
+    ========================= */
+
+/* Logo image in navbar - white filter for dark background */
+.logo img {
+    filter: brightness(0) invert(1);
+    height: 110px;
+    width: auto;
+}
+
+/* Navigation links in navbar */
+.nav-links a {
+    color: #e8e6e3;
+    display: inline-block;
+    font-size: 1.0rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    padding: 0.5rem;
+    position: relative;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* =========================
+    Dropdown Menu Styles
+    ========================= */
+
+/* Dropdown menu links */
+.dropdown-content a {
+    color: rgb(255 255 255 / 90%);
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.25s ease;
+}
+
+/* Dropdown menu arrow (triangle) */
+.dropdown-content::before {
+    background-color: rgb(30 25 22 / 95%);
+    border-left: 1px solid rgb(204 173 145 / 15%);
+    border-top: 1px solid rgb(204 173 145 / 15%);
+    content: '';
+    height: 8px;
+    left: 50%;
+    position: absolute;
+    top: -4px;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    z-index: 101;
+}
+
+/* Dropdown menu list items */
+.dropdown-content li {
+    list-style: none;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Login Button Styles
+    ========================= */
+
+/* Login button in navbar */
+.login a {
+    align-items: center;
+    border: 1px solid rgb(204 173 145 / 30%);
+    border-radius: 2px;
+    display: flex;
+    font-size: 0.9rem;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.5rem 1.2rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Login icon/image in button */
+.login img {
+    height: 18px;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+    width: auto;
+}
+
+/* =========================
+    Scroll-to-Top Button Styles
+    ========================= */
+
+/* Scroll-to-top button link */
+.scroll-top a {
+    align-items: center;
+    background: rgb(30 25 22 / 85%);
+    border: 1px solid rgb(204 173 145 / 30%);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+    display: flex;
+    height: 50px;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; /* Added box-shadow transition */
+    width: 50px;
+}
+
+/* SVG icon inside scroll-to-top button */
+.scroll-top svg {
+    fill: none;
+    height: 18px;
+    stroke: rgb(204 173 145 / 90%);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    width: 18px;
+}
+
+/* =========================
+    Slider & Banner Styles
+    ========================= */
+
+/* Hide slider input controls */
+.slider input {
+    display: none;
+}
+
+/* Slide image in slider */
+.slide img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+    z-index: 1;
+}
+
+/* Main heading in slide content */
+.slide-content h2 {
+    color: #ccad91;
+    font-family: Amandine, cursive;
+    font-size: 4.2rem;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 35px;
+    text-transform: none;
+}
+
+/* Slide description text */
+.slide-content p {
+    color: rgb(242 241 239 / 90%);
+    font-family: Poppins, sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+    text-transform: uppercase;
+    transform: translateY(10px);
+}
+
+/* Banner overlay for darkening image */
+.banner-container::before {
+    background-color: rgb(0 0 0 / 50%);
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+/* Banner image styling */
+.banner-container img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* =========================
+    Luxury Button Styles
+    ========================= */
+
+/* Animated background for luxury button */
+.luxury-btn::after {
+    background-color: rgb(204 173 145 / 15%);
+    bottom: 0;
+    content: '';
+    height: 0;
+    left: 0;
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 100%;
+    z-index: -1;
+}
+
+/* =========================
+    Introduction Section Styles
+    ========================= */
+
+/* Right-side gradient overlay in introduction section */
+.introduction::before {
+    background: linear-gradient(to left, rgb(204 173 145 / 2%), transparent 70%);
+    content: '';
+    height: 100%;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40%;
+    z-index: 1;
+}
+
+/* Highlighted span in intro title */
+.intro-title span {
+    color: #9c7c55;
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-weight: bold;
+}
+
+/* Remove bottom margin from last intro text */
+.intro-text:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Intro image styling */
+.intro-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 100%;
+}
+
+/* Decorative text overlay on right intro image */
+.intro-image-right::after {
+    color: #31271d;
+    content: "What";
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-size: 3.5rem;
+    opacity: 0.8;
+    position: absolute;
+    right: 5px;
+    top: -25px;
+    z-index: 2;
+}
+
+/* =========================
+    News Section Styles
+    ========================= */
+
+/* Highlighted span in news title */
+.news-title span {
+    color: #a16e53;
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-weight: bold;
+}
+
+/* News image styling */
+.news-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+/* Animated underline for news item title */
+.news-item-title::after {
+    background-color: rgb(191 146 86 / 60%);
+    bottom: 0;
+    content: '';
+    height: 0.5px;
+    left: 0;
+    position: absolute;
+    transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 0;
+}
+
+/* =========================
+    Promotion Section Styles
+    ========================= */
+
+/* Highlighted span in promotion title */
+.promotion-title span {
+    color: #c2a081;
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-weight: bold;
+}
+
+/* Coffee image in promotion section */
+.coffee-image img {
+    filter: drop-shadow(0 10px 25px rgb(0 0 0 / 20%));
+    max-height: 100%;
+    max-width: 90%;
+    object-fit: contain;
+    width: auto;
+}
+
+/* =========================
+    Location Icon Styles
+    ========================= */
+
+/* Animated dot background for location icon */
+.location-icon::before {
+    background: radial-gradient(circle at center,
+    rgb(204 173 145 / 20%) 0%,
+    rgb(204 173 145 / 0%) 70%);
+    content: '';
+    height: 100%;
+    opacity: 0.6;
+    position: absolute;
+    width: 100%;
+}
+
+/* =========================
+    Shared Transitions for Interactive Elements
+    ========================= */
+
+/* Shared transition for interactive elements */
+.nav-links a,
+.login a,
+.luxury-btn,
+.news-item,
+.scroll-top a,
+.promotion-card {
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Registration Form Styles
+    ========================= */
+
+/* Top border gradient for registration form */
+.registration-form::before {
+    background: linear-gradient(to right, #bf9256, #d5b78f);
+    content: '';
+    height: 5px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+/* =========================
+    Registration Benefits Styles
+    ========================= */
+
+/* Benefit title in registration */
+.benefit-details h4 {
+    color: #31271d;
+    font-family: Poppins, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* Benefit description text */
+.benefit-details p {
+    color: #5a4d41;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* =========================
+    Testimonial Styles
+    ========================= */
+
+/* Testimonial card background overlay */
+.testimonial::before {
+    border-radius: 6px;
+    box-shadow: 0 0 25px rgb(191 146 86 / 10%);
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+/* Testimonial text */
+.testimonial p {
+    color: #5a4d41;
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* =========================
+    Registration Form Input Styles
+    ========================= */
+
+/* Input field in registration form */
+.input-container input {
+    background-color: #f9f8f6;
+    border: 1px solid rgb(191 146 86 / 30%);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 3%);
+    color: #31271d;
+    font-size: 1.1rem;
+    outline: none;
+    padding: 16px 18px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+/* Floating label for input fields */
+.input-container label {
+    background-color: transparent;
+    color: #8a7968;
+    font-size: 1.1rem;
+    left: 18px;
+    padding: 0 4px;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Checkbox Styles
+    ========================= */
+
+/* Custom styled checkbox */
+.form-checkbox input[type="checkbox"] {
+    appearance: none;
+    background: linear-gradient(135deg, #bf9256, #d5b78f);
+    border: 2px solid rgb(191 146 86 / 60%);
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    height: 18px;
+    position: relative;
+    width: 18px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Checkbox hover state */
+.form-checkbox input[type="checkbox"]:hover {
+    border-color: rgb(191 146 86 / 90%);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 10%);
+}
+
+/* Checkbox label */
+.form-checkbox label {
+    color: #5a4d41;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    font-size: 0.85rem;
+}
+
+/* =========================
+    Submit Button Styles
+    ========================= */
+
+/* Animated highlight for submit button */
+.submit-btn::after {
+    background: radial-gradient(circle at center, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 0%) 70%);
+    border-radius: 6px;
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* =========================
+    Login Footer Styles
+    ========================= */
+
+/* Footer text in login/register form */
+.login-footer p {
+    color: #5a4d41;
+    font-size: 0.9rem;
+}
+
+/* =========================
+    Terms Popup Styles
+    ========================= */
+
+/* Heading in terms popup body */
+.terms-popup-body h4 {
+    color: #31271d;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 20px 0 10px;
+}
+
+/* Paragraph in terms popup body */
+.terms-popup-body p {
+    color: #5a4d41;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* List in terms popup body */
+.terms-popup-body ul {
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+/* List item in terms popup body */
+.terms-popup-body li {
+    color: #5a4d41;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* Show terms popup when targeted */
+.terms-popup:target {
+    display: flex;
+    opacity: 1;
+}
+
+/* =========================
+    FAQ & Help Styles
+    ========================= */
+
+/* FAQ question heading */
+.faq-item h5 {
+    color: #31271d;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* FAQ answer text */
+.faq-item p {
+    color: #5a4d41;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Help text in form */
+.form-help p {
+    color: #5a4d41;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+/* =========================
+    Events & Gallery Styles
+    ========================= */
+
+/* Events description list container */
+.events-dl {
+    background-color: #58412c;
+    border-left: 3px solid #bf9256;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgb(0 0 0 / 5%);
+    box-sizing: border-box;
+    height: 400px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    padding: 30px;
+    position: relative;
+    width: 100%;
+}
+
+/* Event term (dt) in description list */
+.events-dl dt {
+    color: #ccad91;
+    font-family: Poppins, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    margin-top: 14px;
+    padding-left: 15px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+/* Event description (dd) in description list */
+.events-dl dd {
+    border-bottom: 1px dashed rgb(191 146 86 / 15%);
+    box-sizing: border-box;
+    color: #e2d9c8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    margin-left: 15px;
+    padding-bottom: 12px;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+/* =========================
+    Coffee Facts Animation Styles
+    ========================= */
+
+/* Animated group of coffee facts (rotating) */
+.fact-group {
+    animation: slide-groups 24s infinite; 
+    border: none; 
+    left: 30px;
+    margin: 0;
+    min-inline-size: 0;
+    min-width: 0;
+    opacity: 0;
+    padding: 5px 0;
+    position: absolute;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    visibility: hidden;
+    width: calc(100% - 60px);
+}
+
+/* Animation delay for first fact group */
+.fact-group:nth-child(1) {
+    animation-delay: 0s;
+    animation-fill-mode: forwards;
+}
+
+/* Animation delay for second fact group */
+.fact-group:nth-child(2) {
+    animation-delay: 8s; /* Start after 1st finishes (5% + 28% = 33% of 24s = ~8s) */
+    animation-fill-mode: forwards;
+}
+
+/* Animation delay for third fact group */
+.fact-group:nth-child(3) {
+    animation-delay: 16s; /* Start after 2nd finishes */
+    animation-fill-mode: forwards;
+}
+
+/* =========================
+    Gallery Figure Styles
+    ========================= */
+
+/* Gallery image in figure frame */
+.figure-frame img {
+    display: block;
+    height: 688px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    width: 100%;
+}
+
+/* Caption for event figure */
+.events-figure figcaption {
+    background-color: #fff;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-top: 3px solid #bf9256;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 5%);
+    color: #5a4d41;
+    font-family: Poppins, sans-serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: -4px;
+    padding: 15px 20px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Events Ordered List Styles
+    ========================= */
+
+/* Event list item in ordered list */
+.events-ol li {
+    counter-increment: event-counter;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Numbered badge for event item */
+.event-item::before {
+    color: #bf9256;
+    content: counter(event-counter);
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-size: 1.8rem;
+    left: 25px;
+    opacity: 0.85;
+    position: absolute;
+    top: 30px;
+}
+
+/* Location icon in event location */
+.event-location i {
+    color: #bf9256;
+}
+
+/* =========================
+    Gallery Figure Caption Styles
+    ========================= */
+
+/* Caption for gallery figure */
+.gallery-figure figcaption {
+    background-color: #fff;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-top: 3px solid #bf9256;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 5%);
+    color: #5a4d41;
+    font-family: Poppins, sans-serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: -4px;
+    padding: 15px 20px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Aside Card Title Styles
+    ========================= */
+
+/* Decorative underline for aside card title */
+.aside-title::after {
+    background-color: #bf9256;
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 40px;
+}
+
+/* =========================
+    Upcoming Events List Styles
+    ========================= */
+
+/* Upcoming events list item in aside */
+.upcoming-list li {
+    border-bottom: 1px dashed rgb(191 146 86 / 15%);
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+  
+/* =========================
+    Center Highlights Container Background
+    ========================= */
+
+/* Adds a subtle coffee beans pattern background to the center highlights container */
+.center-highlights-container::before {
+    background: url('../images/coffee-beans-pattern.png') repeat;
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+/* =========================
+    Statistics Table Styles
+    ========================= */
+
+/* Table header background and text color for statistics */
+.statistics-table thead {
+    background-color: #a16e53;
+    color: white;
+}
+
+/* Table header cell styles for statistics table */
+.statistics-table th {
+    font-family: Poppins, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 15px;
+    text-align: left;
+}
+
+/* Table data cell styles for statistics table */
+.statistics-table td {
+    border-bottom: 1px solid rgb(191 146 86 / 15%);
+    color: #5a4d41;
+    font-family: Poppins, sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 15px;
+}
+
+/* Table footer styles for statistics table */
+.statistics-table tfoot {
+    background-color: #f2f1ef;
+    color: #8a7968;
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* =========================
+    Select Dropdown Styles
+    ========================= */
+
+/* Highlight border on focus for state and enquiry selects */
+.state-select:focus, .enquiry-select:focus {
+    border-color: #bf9256;
+    outline: none;
+}
+
+/* Hide the disabled placeholder option in select dropdowns */
+.state-select option[value=""][disabled],
+.enquiry-select option[value=""][disabled] {
+    display: none;
+}
+
+/* =========================
+    Message Textarea Styles
+    ========================= */
+
+/* Styles for textarea in message container */
+.message-container textarea {
+    background-color: #f9f5f0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #5a4a3f;
+    font-size: 16px;
+    min-height: 150px;
+    padding: 15px;
+    resize: vertical;
+    width: 100%;
+}
+
+/* =========================
+    Enquiry Info Styles
+    ========================= */
+
+/* Heading style for enquiry info section */
+.enquiry-info h4 {
+    color: #5a4a3f;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Paragraph style for enquiry info section */
+.enquiry-info p {
+    color: #5a4a3f;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Remove default list styles for enquiry info list */
+.enquiry-info ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* List item style for enquiry info */
+.enquiry-info li {
+    align-items: center;
+    border-bottom: 1px dashed #e0d5c5;
+    display: flex;
+    padding: 8px 0;
+}
+
+/* Icon style in enquiry info list */
+.enquiry-info i {
+    color: #bf9256;
+    margin-right: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* =========================
+    File Upload Styles
+    ========================= */
+
+/* Icon spacing in file upload label */
+.file-label i {
+    margin-right: 8px;
+}
+
+/* =========================
+    Map Container Styles
+    ========================= */
+
+/* Styles for embedded map iframe */
+.map-container iframe {
+    border: 0;
+    height: 300px;
+    width: 100%;
+}
+
+/* =========================
+    Menu Navigation Styles
+    ========================= */
+
+/* Flex layout for menu navigation list */
+.menu-nav ul {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    list-style: none;
+}
+
+/* Styles for menu navigation links */
+.menu-nav a {
+    color: #bf9256;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Menu Item Card Styles
+    ========================= */
+
+/* Decorative top border for menu item card (hidden by default) */
+.menu-item::before {
+    background: linear-gradient(to right, transparent, rgb(191 146 86 / 50%), transparent);
+    content: '';
+    height: 4px;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* =========================
+    Menu Item Image Styles
+    ========================= */
+
+/* Figure container for menu item image */
+.item-image figure {
+    border-radius: 8px;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Image styles for menu item */
+.item-image img {
+    border-radius: 8px;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+    width: 100%;
+}
+
+/* Caption overlay for menu item image */
+.item-image figcaption {
+    background-color: rgb(49 39 29 / 85%);
+    border-top: 1px solid rgb(191 146 86 / 40%);
+    bottom: -50px;
+    color: #fff;
+    font-family: Amandine, cursive;
+    font-size: 0.95rem;
+    left: 0;
+    opacity: 0;
+    padding: 12px;
+    position: absolute;
+    text-align: center;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 100%;
+}
+
+/* =========================
+    Menu Item Details Styles
+    ========================= */
+
+/* Heading for menu item details */
+.item-details h2 {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+    Member Price Styles
+    ========================= */
+
+/* Vertical separator after member price */
+.member-price::after {
+    background: rgb(191 146 86 / 20%);
+    content: '';
+    height: 20px;
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+}
+
+/* =========================
+    Lightbox Image Styles
+    ========================= */
+
+/* Styles for image in lightbox modal */
+.lightbox img {
+    border: 2px solid rgb(204 173 145 / 30%);
+    border-radius: 4px;
+    box-shadow: 0 5px 25px rgb(0 0 0 / 50%);
+    max-height: 90vh;
+    max-width: 90vw;
+    object-fit: contain;
+}
+
+/* Show lightbox when targeted */
+.lightbox:target {
+    display: flex;
+}
+
+/* =========================
+    Menu Aside Styles
+    ========================= */
+
+/* Decorative left border for menu aside */
+.menu-aside::before {
+    background: linear-gradient(to bottom, #bf9256, #d5b78f);
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 5px;
+}
+
+/* Heading for menu aside section */
+.menu-aside h3 {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 2.2rem;
+    letter-spacing: 2.5px;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Price Table Styles
+    ========================= */
+    
+/* Table header styles for price table */
+.price-table th {
+    background-color: rgb(191 146 86 / 5%);
+    border-bottom: 2px solid rgb(191 146 86 / 20%);
+    color: #31271d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Table data cell styles for price table */
+.price-table td {
+    color: #5a4d41;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* Shared cell padding and border for price table */
+.price-table th,
+.price-table td {
+    border-bottom: 1px solid rgb(191 146 86 / 10%);
+    padding: 15px;
+    text-align: left;
+    width: 50%;
+}
+
+/* =========================
+    Options List Styles
+    ========================= */
+
+/* Decorative vertical line for options list */
+.options-list::before {
+    background: linear-gradient(to bottom, transparent, rgb(191 146 86 / 50%) 20%, rgb(191 146 86 / 50%) 80%, transparent);
+    bottom: 0;
+    content: '';
+    left: 12px;
+    position: absolute;
+    top: 0;
+    width: 1px;
+}
+
+/* List item styles for options list */
+.options-list li {
+    color: #5a4d41;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding: 12px 0 12px 45px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* =========================
+    Info Panel Styles
+    ========================= */
+
+/* Decorative left border for info panel (hidden by default) */
+.info-panel::before {
+    background: linear-gradient(to bottom, #bf9256, transparent);
+    content: '';
+    height: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transition: height 0.3s ease;
+    width: 4px;
+}
+
+/* Heading for info panel */
+.info-panel h4 {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Info Navigation Title Styles
+    ========================= */
+
+/* Decorative underline for info navigation title */
+.nav-title::after {
+    background-color: #bf9256;
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 40px;
+}
+
+/* =========================
+    Info Navigation Link Styles
+    ========================= */
+
+/* Animated background for info navigation link on hover */
+.info-nav-link::before {
+    background: linear-gradient(45deg, transparent, rgb(191 146 86 / 10%), transparent);
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    width: 100%;
+}
+
+/* =========================
+    Quick Access Aside Cursor
+    ========================= */
+
+/* Custom cursor for all elements in quick access aside */
+.quick-access-aside * {
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+}
+
+/* =========================
+    Profile Image Container Animation
+    ========================= */
+
+/* Rotating border effect for profile image container */
+.profile-image-container::after {
+    animation: rotate 4s linear infinite;
+    background: linear-gradient(45deg, transparent, rgb(191 146 86 / 10%), transparent);
+    border-radius: 50%;
+    content: '';
+    inset: -10px;
+    position: absolute;
+    z-index: -1;
+}
+
+/* =========================
+    Member Details Table Styles
+    ========================= */
+
+/* Table header styles for member details table */
+.member-details-table th {
+    background: linear-gradient(135deg, #31271d, #4a3c2f);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    overflow: hidden;
+    padding: 20px 25px;
+    position: relative;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Table data cell styles for member details table */
+.member-details-table td {
+    background-color: #e2d9c8;
+    color: #31271d;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 18px 25px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease; /* Added transitions */
+}
+
+/* Row transition for member details table */
+.member-details-table tr {
+    transition: transform 0.3s ease;
+}
+
+/* =========================
+    Email Button Animation
+    ========================= */
+
+/* Animated shine effect for email button */
+.email-btn::before {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 30%), transparent);
+    content: '';
+    height: 100%;
+    left: -100%;
+    position: absolute;
+    top: 0;
+    transition: 0.5s;
+    width: 100%;
+}
+
+/* Animated highlight for email button on hover */
+.email-btn::after {
+    background: radial-gradient(circle at center, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 0%) 70%);
+    border-radius: 6px;
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* =========================
+    About Me Theme Scrollbar
+    ========================= */
+
+/* Custom scrollbar width for aboutme3-theme */
+.aboutme3-theme {
+    scrollbar-width: auto;
+}
+
+/* =========================
+    Site Footer Decorative Icons
+    ========================= */
+
+/* Coffee cup icon before site footer (Font Awesome) */
+.site-footer::before {
+    align-items: center;
+    color: #f5f0e8;
+    content: "\f0f4";
+    display: flex;
+    font-family: "Font Awesome 5 Free";
+    font-size: 20px;
+    font-weight: 900;
+    height: 50px;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    top: -25px;
+    transform: translateX(-50%);
+    width: 50px;
+    z-index: 2;
+}
+
+/* Decorative circle behind coffee cup icon in footer */
+.site-footer::after {
+    align-items: center;
+    background-color: #a16e53;
+    border: 2px solid #bda580;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgb(49 39 29 / 15%);
+    color: #f5f0e8;
+    content: '';
+    display: flex;
+    font-size: 20px;
+    height: 50px;
+    justify-content: center;
+    left: 50%;
+    overflow: hidden;
+    position: absolute;
+    text-shadow: 0 2px 4px rgb(49 39 29 / 20%);
+    top: -25px;
+    transform: translateX(-50%);
+    width: 50px;
+}
+
+/* =========================
+    Footer Section Card Styles
+    ========================= */
+
+/* Decorative border for footer section card */
+.footer-section::before {
+    border: 1px solid rgb(189 165 128 / 30%);
+    border-radius: 5px;
+    content: "";
+    inset: 10px;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* Footer section heading styles */
+.footer-section h4 {
+    color: #f5f0e8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* Remove default list styles for footer section */
+.footer-section ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+    Footer Navigation Grid
+    ========================= */
+
+/* Center align and set width for footer nav grid items */
+.footer-nav-grid li {
+    text-align: center;
+    width: 50%;
+}
+
+/* =========================
+    Footer Bottom Styles
+    ========================= */
+    
+/* Decorative line above footer bottom */
+.footer-bottom::before {
+    background: linear-gradient(90deg, transparent, rgb(245 240 232 / 25%), transparent);
+    content: "";
+    height: 1px;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    width: 60%;
+}
+
+/* Footer bottom text styles */
+.footer-bottom p {
+    color: #f5f0e8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 0.8px;
+    line-height: 1.6;
+    margin: 0;
+    text-shadow: 0 1px 1px rgb(49 39 29 / 15%);
+}
+  
+/* =========================
+    Coffee Facts Section Title Highlight
+    ========================= */
+
+/* Highlighted span in coffee facts title */
+.coffee-facts-title span {
+    color: #c2a081;
+    font-family: 'Amandine Bold', Amandine, cursive;
+    font-weight: bold;
+}
+
+/* =========================
+    Activities CTA Decorative Animation
+    ========================= */
+
+/* Animated background shine for activities CTA */
+.activities-cta::before {
+    background: linear-gradient(to right, rgb(255 255 255 / 10%), rgb(255 255 255 / 0%));
+    content: '';
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: skewX(-30deg) translateX(-100%);
+    transition: transform 0.6s ease;
+    width: 100%;
+}
+
+/* =========================
+    Event Info Styles (used in activities aside)
+    ========================= */
+
+/* Event info heading */
+.event-info h4 {
+    color: #31271d;
+    font-family: Poppins, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Event info paragraph */
+.event-info p {
+    color: #8a7968;
+    font-family: Poppins, sans-serif;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* =========================
+    Gallery Acknowledgement Image Styles
+    ========================= */
+
+/* Gallery acknowledgement image fill and transition */
+.gallery-ack-item img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    width: 100%;
+}
+
+/* =========================
+    Location Heading Decorative Underline
+    ========================= */
+
+/* Decorative underline for location heading */
+.location-heading::after {
+    background-color: rgb(204 173 145 / 60%);
+    bottom: -8px;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 60%;
+}
+
+/* =========================
+    Location List Item Spacing
+    ========================= */
+
+/* Remove bottom margin from last location item */
+.location-item:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+    Elegant Pin Icon Size
+    ========================= */
+
+/* Increase font size for pin icon in location */
+.elegant-pin i {
+    font-size: 1.2rem;
+}
+
+/* =========================
+    Enhancement Details Section
+    ========================= */
+
+/* Enhancement details heading with underline */
+.enhancement-details h4 {
+    border-bottom: 1px solid #e0d5c8;
+    color: #8B5A2B;
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.8rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Enhancement details paragraph */
+.enhancement-details p {
+    color: #5c4738;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* =========================
+    Code Block Styles in Enhancements
+    ========================= */
+    
+/* Code block preformatted text */
+.code-block pre {
+    color: #333;
+    font-family: monospace;
+    line-height: 1.5;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* =========================
+    Enhancement Link Icon Spacing
+    ========================= */
+
+/* Margin for icon in enhancement link */
+.enhancement-link i {
+    margin-left: 0.5rem;
+}
+
+/* =========================
+    Enhancement Note Paragraph
+    ========================= */
+    
+/* Paragraph in enhancement note */
+.enhancement-note p {
+    color: #5c4738;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================
+    Acknowledgement Container Decorative Bar
+    ========================= */
+
+/* Decorative top bar for acknowledgement container */
+.ack-container::before {
+    background: linear-gradient(to right, transparent, #ccad91, transparent);
+    border-radius: 12px 12px 0 0;
+    content: '';
+    height: 6px;
+    left: 0;
+    opacity: 0.3;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+/* =========================
+    Acknowledgement Section Spacing
+    ========================= */
+
+/* Reduce bottom margin for last acknowledgement section */
+.ack-section:last-child {
+    margin-bottom: 10px;
+}
+
+/* =========================
+    Acknowledgement Title Underline
+    ========================= */
+    
+/* Decorative underline for acknowledgement title */
+.ack-title::after {
+    background-color: #ccad91;
+    border-radius: 3px;
+    bottom: 0;
+    content: '';
+    height: 3px;
+    left: 0;
+    position: absolute;
+    width: 80px;
+}
+
+/* =========================
+    Acknowledgement List Item Spacing
+    ========================= */
+    
+/* Spacing for acknowledgement list items */
+.ack-list li {
+    margin-bottom: 12px;
+    position: relative;
+}
+
+/* =========================
+    Acknowledgement Resource Link Styles
+    ========================= */
+    
+/* Link styles for acknowledgement and resource section */
+.ack-list a, .ack-resource-section a {
+    border-bottom: 1px solid transparent;
+    color: #bf9256;
+    text-decoration: none;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+/* =========================
+    Acknowledgement Resource Section Paragraph
+    ========================= */
+
+/* Paragraph spacing in resource section */
+.ack-resource-section p {
+    margin: 10px 0;
+}
+
+/* =========================
+    Navbar Link Underline Animation
+    ========================= */
+    
+/* Animated underline for navbar links */
+.nav-links a::after {
+    background-color: #ccad91;
+    bottom: 0;
+    content: '';
+    height: 1px;
+    left: 0;
+    position: absolute;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+/* =========================
+    Scroll Top Button Highlight
+    ========================= */
+    
+/* Highlight effect for scroll-to-top button */
+.scroll-top a::before {
+    background: radial-gradient(circle at center,
+    rgb(204 173 145 / 15%) 0%,
+    rgb(204 173 145 / 0%) 70%
+);
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* =========================
+    Anchor Hover Cursor
+    ========================= */
+
+/* Custom cursor for anchor hover */
+a:hover {
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto !important;
+}
+
+/* =========================
+    Footer Section Link Styles
+    ========================= */
+    
+/* Footer section navigation link styles */
+.footer-section ul li a {
+    align-items: center;
+    color: #f5f0e8;
+    display: inline-flex;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    padding: 4px 6px;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* =========================
+    Scroll Top Button Focus
+    ========================= */
+
+/* Remove outline on scroll-to-top button focus */
+.scroll-top a:focus {
+    outline: none;
+}
+
+/* =========================
+    Input and Textarea Focus/Hover Styles
+    ========================= */
+    
+/* Highlight input on hover/focus and floating label effect */
+input:hover,
+
+.input-container input:focus,
+.input-container input:not(:placeholder-shown) {
+    border-color: #bf9256;
+    box-shadow: 0 0 8px rgb(191 146 86 / 15%);
+    padding-bottom: 10px;
+    padding-top: 22px;
+}
+
+input[type="checkbox"]:hover {
+    padding-bottom: initial;
+    padding-top: initial;
+}
+
+/* =========================
+    Terms Popup Body Heading Margin
+    ========================= */
+    
+/* Remove top margin for first heading in terms popup */
+.terms-popup-body h4:first-child {
+    margin-top: 0;
+}
+
+/* =========================
+    Events Description List Dot
+    ========================= */
+    
+/* Decorative dot before event term in description list */
+.events-dl dt::before {
+    background-color: #bf9256;
+    border-radius: 50%;
+    content: '';
+    height: 6px;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+}
+
+/* =========================
+    Events Description List Last Child
+    ========================= */
+
+/* Remove border and margin from last event description */
+.events-dl dd:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* =========================
+    Statistics Table Footer Cell
+    ========================= */
+    
+/* Top border and padding for statistics table footer */
+.statistics-table tfoot td {
+    border-top: 2px solid rgb(191 146 86 / 20%);
+    padding: 8px 15px;
+}
+
+/* =========================
+    Textarea Focus/Hover Styles
+    ========================= */
+    
+/* Highlight textarea on hover/focus */
+textarea:hover,
+
+.message-container textarea:focus {
+    border-color: #bf9256;
+    outline: none;
+}
+
+/* =========================
+    Footer Section List Item Spacing
+    ========================= */
+    
+/* Spacing for footer section list items */
+.footer-section ul li {
+    margin-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Enquiry Info Last List Item
+    ========================= */
+
+/* Remove border from last enquiry info list item */
+.enquiry-info li:last-child {
+    border-bottom: none;
+}
+
+/* =========================
+    Menu Navigation Underline Animation
+    ========================= */
+    
+/* Animated underline for menu navigation links */
+.menu-nav a::after {
+    background-color: #bf9256;
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 0;
+    position: absolute;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+/* =========================
+    Menu Aside Heading Underline
+    ========================= */
+    
+/* Decorative underline for menu aside heading */
+.menu-aside h3::after {
+    background: linear-gradient(to right, transparent, #bf9256, #d5b78f, transparent);
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 180px;
+}
+
+/* =========================
+    Options List Numbered Badge
+    ========================= */
+    
+/* Numbered badge before each options list item */
+.options-list li::before {
+    align-items: center;
+    background: linear-gradient(135deg, #bf9256, #d5b78f);
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 10%);
+    color: #fff;
+    content: counter(options-counter);
+    counter-increment: options-counter;
+    display: flex;
+    font-size: 0.85rem;
+    font-weight: 600;
+    height: 28px;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.2s ease;
+    width: 28px;
+}
+
+/* =========================
+    Info Panel Heading Underline
+    ========================= */
+    
+/* Decorative underline for info panel heading */
+.info-panel h4::after {
+    background: linear-gradient(to right, transparent, #bf9256, transparent);
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 40px;
+}
+
+/* =========================
+    Member Details Table Shine Animation
+    ========================= */
+
+/* Shine animation for member details table header */
+.member-details-table th::after {
+    animation: shine 3s infinite;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent);
+    content: '';
+    height: 100%;
+    left: -100%;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+/* =========================
+    Member Details Table First Column
+    ========================= */
+    
+/* Style for first column in member details table */
+.member-details-table td:first-child {
+    background-color: #d4cbb8;
+    font-weight: 500;
+    position: relative;
+    width: 25%;
+}
+
+/* =========================
+    Footer Section Heading Underline
+    ========================= */
+
+/* Decorative underline for footer section heading */
+.footer-section h4::after {
+    background: linear-gradient(90deg, transparent, #bda580, transparent);
+    bottom: 0;
+    content: "";
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 70px;
+}
+
+/* =========================
+    Enhancement Details Heading Margin
+    ========================= */
+    
+/* Remove top margin for first enhancement details heading */
+.enhancement-details h4:first-child {
+    margin-top: 0;
+}
+
+/* =========================
+    Acknowledgement List Strong Text
+    ========================= */
+
+/* Strong text in acknowledgement list */
+.ack-list li strong {
+    color: #31271d;
+    font-weight: 600;
+}
+
+/* =========================
+    Custom Checkbox Checked State
+    ========================= */
+    
+/* Checkmark for custom styled checkbox when checked */
+.form-checkbox input[type="checkbox"]:checked::after {
+    color: #fff;
+    content: '\f00c';
+    font-family: 'Font Awesome 5 Free';
+    font-size: 0.7rem;
+    font-weight: 900;
+    left: 50%;
+    position: absolute;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 10%);
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* =========================
+    Price Table Row Hover
+    ========================= */
+
+/* Highlight price table row on hover */
+.price-table tr:hover {
+    background-color: rgb(191 146 86 / 3%);
+}
+
+/* =========================
+    Statistics Table Even Row Background
+    ========================= */
+
+/* Alternate background for even rows in statistics table */
+.statistics-table tbody tr:nth-child(even) {
+    background-color: rgb(204 173 145 / 5%);
+}
+
+/* =========================
+    Profile Alt Theme Member Details Table
+    ========================= */
+    
+/* Alt theme background and text color for member details table */
+.profile-alt-theme .member-details-table td {
+    background-color: #e9f0ee;
+    color: #245b4d;
+}
+
+/* =========================
+    Price Table Last Row
+    ========================= */
+    
+/* Remove border from last row in price table */
+.price-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+    Member Details Table First Column Highlight
+    ========================= */
+    
+/* Decorative left border for first column in member details table */
+.member-details-table td:first-child::before {
+    background: linear-gradient(to bottom, #bf9256, transparent);
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.3s ease;
+    width: 3px;
+}
+
+/* =========================
+    Centered Section Events List
+    ========================= */
+    
+/* Centered events list in centered section */
+.centered-section .events-ol li {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+}
+
+/* =========================
+    Options List Item Hover
+    ========================= */
+
+/* Highlight options list item on hover */
+.options-list li:hover {
+    color: #31271d;
+    transform: translateX(3px);
+}
+
+/* =========================
+    Footer Section Last List Item
+    ========================= */
+    
+/* Remove margin from last footer section list item */
+.footer-section ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+    Input Floating Label Animation
+    ========================= */
+
+/* Floating label animation for input fields */
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+    background-color: #f9f8f6;
+    color: #bf9256;
+    font-size: 0.65rem;
+    font-weight: 500;
+    left: 10px;
+    top: 0;
+    transform: translateY(-50%);
+}
+
+/* =========================
+    Input Valid/Invalid State
+    ========================= */
+    
+/* Valid input field styles */
+.input-container input:valid:not(:placeholder-shown) {
+    border-color: rgb(155 142 107 / 60%);
+    box-shadow: 0 0 8px rgb(155 142 107 / 10%);
+}
+
+/* Invalid input field styles */
+.input-container input:invalid:not(:placeholder-shown) {
+    border-color: rgb(217 83 79 / 40%);
+    box-shadow: 0 0 8px rgb(217 83 79 / 10%);
+}
+
+/* =========================
+    Footer Section Link Icon
+    ========================= */
+    
+/* Icon styles for footer section links */
+.footer-section ul li a i {
+    color: #bda580;
+    font-size: 14px;
+    margin-right: 6px;
+    opacity: 0.85;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* =========================
+    Footer Section Link Underline
+    ========================= */
+
+/* Animated underline for footer section links */
+.footer-section ul li a::after {
+    background-color: #bda580;
+    bottom: -2px;
+    content: '';
+    height: 1px;
+    left: 50%;
+    opacity: 0.9;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 0;
+}
+
+/* =========================
+    Input Valid/Invalid Label Color
+    ========================= */
+    
+/* Valid input label color */
+.input-container input:valid:not(:placeholder-shown) + label {
+    color: rgb(155 142 107 / 90%);
+}
+
+/* Invalid input label color */
+.input-container input:invalid:not(:placeholder-shown) + label {
+    color: rgb(217 83 79 / 40%);
+}
+
+/* =========================
+    Slide Content Established Text
+    ========================= */
+    
+/* Established text style in slide content */
+.slide-content .established {
+    color: #f2f1ef;
+    display: block;
+    font-family: Amandine, cursive;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+/* =========================
+    Section Title Centering
+    ========================= */
+
+/* Centered section title */
+
+.section-title.text-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+    News Section Separator Custom Properties
+    ========================= */
+    
+/* Custom properties for news section separator */
+.news-section .intro-separator {
+    --separator-line-height: 2px;
+    --separator-dot-size: 8px;
+}
+
+/* =========================
+    Promotion Main Text Styles
+    ========================= */
+    
+/* Normal text in promotion main */
+.promotion-main .text-normal {
+    color: #e2d9c8;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    opacity: 0.9;
+    vertical-align: middle;
+}
+
+/* Highlighted text in promotion main */
+.promotion-main .highlight {
+    color: #f2f1ef;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Highlighted condition in promotion condition */
+.promotion-condition .condition-highlight {
+    color: #f2f1ef;
+    font-weight: 600;
+}
+
+/* =========================
+    Login Form Checkbox and Buttons
+    ========================= */
+    
+/* Margin for login form checkbox group */
+.login-form .form-checkbox {
+    margin: 35px 0;
+}
+
+/* Submit button in login form */
+.login-form .submit-btn {
+    background: linear-gradient(135deg, #bf9256, #d5b78f);
+    color: #FFF;
+    font-weight: 700;
+    letter-spacing: 1px;
+    overflow: hidden;
+    position: relative;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+    transition: all 0.3s ease;
+}
+
+/* Reset button in login form */
+.login-form .reset-btn {
+    background-color: transparent;
+    border: 1px solid rgb(49 39 29 / 20%);
+    color: #31271D;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* =========================
+    Activities Container Dark Theme
+    ========================= */
+    
+/* Dark theme for activities container */
+.activities-container.dark-theme {
+    background-color: #31271d;
+    border-radius: 0;
+    box-sizing: border-box;
+    color: #f2f1ef;
+    display: flex; /* Added display: flex for better alignment */
+    flex-wrap: wrap; /* Allow wrapping for responsive layout */
+    margin-top: 0;
+    max-width: 100%;
+    padding: 60px 5% 30px;
+    width: 100%;
+}
+
+/* Activities content area in dark theme */
+.activities-container.dark-theme .activities-content {
+    padding-right: 20px; /* Add some spacing between content and aside */
+    width: 65%; /* Set width to complement the aside */
+}
+
+/* Activities aside in dark theme */
+.activities-container.dark-theme .activities-aside {
+    align-self: flex-start; /* Align to the top */
+    background-color: transparent; /* Merged from previous definition */
+    margin-top: 50px; /* Add top margin to align with content after the title */
+    position: sticky;
+    top: 50px;
+    width: 30%;
+}
+
+/* =========================
+    Section Intro Centering
+    ========================= */
+    
+/* Centered section intro text */
+.section-intro.text-center {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+}
+
+/* =========================
+    Gallery Figure Frame Height
+    ========================= */
+    
+/* Set height for gallery figure frame */
+.gallery-figure .figure-frame {
+    border-radius: 8px;
+    box-shadow: 0 15px 25px rgb(0 0 0 / 10%);
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* =========================
+    Aside Card Testimonials Border
+    ========================= */
+    
+/* Top border for testimonials aside card */
+.aside-card.testimonials {
+    border-top: 4px solid #9b8e6b;
+}
+
+/* =========================
+    Centered Section Gallery Grid
+    ========================= */
+    
+/* Centered gallery grid in centered section */
+.centered-section .gallery-grid {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 900px;
+}
+
+/* =========================
+    Center Highlights Container Layout
+    ========================= */
+    
+/* Layout for centered highlights container */
+.center-highlights-container .centered-section {
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 0 30px;
+}
+
+/* Section title spacing in highlights container */
+.center-highlights-container .section-title {
+    margin-bottom: 30px;
+}
+
+/* Separator margin in highlights container */
+.center-highlights-container .intro-separator {
+    margin: 0 auto 45px;
+    width: 200px;
+}
+
+/* Event item background in highlights container */
+.center-highlights-container .event-item {
+    background-color: white;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Gallery grid margin in highlights container */
+.center-highlights-container .gallery-grid {
+    margin-top: 50px;
+}
+
+/* =========================
+    Lightbox Close Button
+    ========================= */
+    
+/* Styles for close button in lightbox modal */
+.lightbox .close-btn {
+    align-items: center;
+    background: none;
+    border: none;
+    color: #bf9256;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto !important;
+    display: flex;
+    font-size: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+    right: 30px;
+    text-decoration: none;
+    top: 20px;
+    transition: all 0.3s ease;
+    width: 40px;
+    z-index: 999;
+}
+
+/* =========================
+    Quick Access Aside Nav Title Styles
+    ========================= */
+
+/* Styles for the navigation title in the quick access aside (sidebar) */
+.quick-access-aside .nav-title {
+    color: #31271d;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    font-family: Amandine, cursive;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.2rem; /* Spacing below the nav title */
+    margin-bottom: 20px;
+    padding-bottom: 0.8rem;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: center;
+}
+
+/* =========================
+    Profile Alt Theme Styles
+    ========================= */
+
+/* Profile name color for alt theme */
+.profile-alt-theme .profile-name {
+    color: #245b4d;
+}
+
+/* Student ID color for alt theme */
+.profile-alt-theme .student-id {
+    color: #3a6b63;
+}
+
+/* Course info color for alt theme */
+.profile-alt-theme .course-info {
+    color: #4d8278;
+}
+
+/* Profile image border color for alt theme */
+.profile-alt-theme .profile-image,
+.profile-alt-theme .profile-image-back {
+    border-color: #245b4d;
+}
+
+/* Social link background for alt theme */
+.profile-alt-theme .social-link {
+    background: linear-gradient(135deg, #245b4d, #3a6b63);
+    border: 2px solid transparent;
+}
+
+/* Intro separator line color for alt theme */
+.profile-alt-theme .intro-separator-line-left,
+.profile-alt-theme .intro-separator-line-right {
+    background-color: #4d8278;
+}
+
+/* Intro separator dot color and border for alt theme */
+.profile-alt-theme .intro-separator-dot {
+    background-color: #245b4d;
+    border: 2px solid #4d8278;
+}
+
+/* Email button background and shadow for alt theme */
+.profile-alt-theme .email-btn {
+    background: linear-gradient(135deg, #245b4d, #3a6b63);
+    box-shadow: 0 4px 10px rgb(77 130 120 / 20%);
+}
+
+/* About Me 3 theme background for alt profile */
+.aboutme3-theme.profile-alt-theme {
+    background-color: #f9eef0;
+}
+
+/* About Me 4 theme background for alt profile */
+.aboutme4-theme.profile-alt-theme {
+    background-color: #F8F5FF;
+}
+
+/* =========================
+    Attribution Heading Styles
+    ========================= */
+
+/* Section title in attribution heading */
+.attribution-heading .section-title {
+    color: #31271d;
+    font-family: Amandine, cursive;
+    font-size: 3.5rem;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+/* Separator margin in attribution heading */
+.attribution-heading .intro-separator {
+    margin: 20px auto 40px;
+}
+
+/* Acknowledgement text in attribution heading */
+.attribution-heading .ack-text {
+    color: #3c3c3c;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin: 0 auto 50px;
+    max-width: 85%;
+}
+
+/* =========================
+    Slide Content Established Underline
+    ========================= */
+
+/* Decorative underline for established text in slide content */
+.slide-content .established::after {
+    background-color: #ccad91;
+    bottom: 0;
+    content: '';
+    height: 1px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 40px;
+}
+
+/* Bold text style in slide content heading */
+.slide-content h2 .bold {
+    font-family: "Amandine Bold", Amandine, cursive;
+    font-weight: bold;
+}
+
+/* =========================
+    Login Form Submit Button Animation
+    ========================= */
+
+/* Animated highlight for login form submit button */
+.login-form .submit-btn::after {
+    background: radial-gradient(circle at center, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 0%) 70%);
+    content: '';
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* =========================
+    Terms Popup Animation
+    ========================= */
+
+/* Animate popup content into view when targeted */
+.terms-popup:target .terms-popup-content {
+    transform: translateY(0);
+}
+
+/* =========================
+    FAQ Item Question Styles
+    ========================= */
+
+/* FAQ question heading style */
+.faq-item h4.faq-question {
+    color: #31271d;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================
+    Gallery Figure Image Styles
+    ========================= */
+
+/* Gallery figure image sizing and transition */
+.gallery-figure .figure-frame img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    width: 100%;
+}
+
+/* =========================
+    Menu Navigation Active Link
+    ========================= */
+
+/* Active menu navigation link color */
+.menu-nav a.active {
+    color: #bf9256;
+}
+
+/* =========================
+    Quick Access Aside Nav Title Underline
+    ========================= */
+
+/* Decorative underline for quick access aside nav title */
+.quick-access-aside .nav-title::after {
+    background-color: #bf9256;
+    bottom: 0;
+    content: '';
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 40px;
+}
+
+/* =========================
+    Profile Alt Theme Member Details Table
+    ========================= */
+
+/* Member details table header background for alt theme */
+.profile-alt-theme .member-details-table th {
+    background: linear-gradient(135deg, #245b4d, #3a6b63);
+}
+
+/* Profile image container rotating border for alt theme */
+.profile-alt-theme .profile-image-container::after {
+    background: linear-gradient(45deg, transparent, rgb(77 130 120 / 10%), transparent);
+}
+
+/* =========================
+    Acknowledgement Container Text
+    ========================= */
+
+/* Main acknowledgement text in container */
+.ack-container > .ack-text {
+    color: #31271d;
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 95%;
+    text-align: center;
+}
+
+/* =========================
+    Member Details Table Row Hover
+    ========================= */
+
+/* Highlight member details table row on hover */
+.member-details-table tr:hover td {
+    background-color: #d4cbb8;
+    box-shadow: -5px 0 15px rgb(191 146 86 / 10%);
+}
+
+/* =========================
+    Profile Alt Theme Member Details Table First Column
+    ========================= */
+
+/* First column background for alt theme */
+.profile-alt-theme .member-details-table td:first-child {
+    background-color: #dce8e6;
+}
+
+/* Decorative left border for first column in alt theme */
+.profile-alt-theme .member-details-table td:first-child::before {
+    background: linear-gradient(to bottom, #4d8278, transparent);
+}
+
+/* =========================
+    News Section Intro Separator
+    ========================= */
+
+/* News section intro separator line height */
+.news-section .intro-separator .intro-separator-line-left,
+.news-section .intro-separator .intro-separator-line-right {
+    height: 1px;
+}
+
+/* News section intro separator dot size */
+.news-section .intro-separator .intro-separator-dot {
+    height: 5px;
+    width: 5px;
+}
+
+/* =========================
+    Activities Container Dark Theme Section Titles
+    ========================= */
+
+/* Section titles and CTA in dark theme */
+.activities-container.dark-theme .section-title,
+.activities-container.dark-theme .aside-title,
+.activities-container.dark-theme .cta-title {
+    color: #f2f1ef;
+}
+
+/* Intro separator line color in dark theme */
+.activities-container.dark-theme .intro-separator-line-left,
+.activities-container.dark-theme .intro-separator-line-right {
+    background-color: #a16e53;
+}
+
+/* Intro separator dot color in dark theme */
+.activities-container.dark-theme .intro-separator-dot {
+    background-color: #ccad91;
+}
+
+/* =========================
+    Activities Content Section Title Centering
+    ========================= */
+
+/* Centered section title in activities content */
+.activities-content .section-title.text-center {
+    left: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100vw;
+    position: relative;
+    text-align: center;
+    transform: translateX(-50%);
+    width: 100%;
+}
+
+/* =========================
+    About Me 3 Theme Alt Profile Colors
+    ========================= */
+
+/* Profile name color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .profile-name {
+    color: #671c33;
+}
+
+/* Student ID color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .student-id {
+    color: #8c2945;
+}
+
+/* Course info color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .course-info {
+    color: #8c2945;
+}
+
+/* Profile image border color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .profile-image,
+.aboutme3-theme.profile-alt-theme .profile-image-back {
+    border-color: #671c33;
+}
+
+/* =========================
+    Social Link Hover Styles
+    ========================= */
+
+/* Social link hover effect */
+.social-link:hover {
+    background: linear-gradient(135deg, #bf9256, #d5b78f);
+    border-color: #31271d;
+    box-shadow: 0 5px 15px rgb(191 146 86 / 30%);
+    transform: translateY(-3px);
+}
+
+/* Social link background for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .social-link {
+    background: linear-gradient(135deg, #671c33, #8c2945);
+    border: 2px solid transparent;
+}
+
+/* Intro separator line color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .intro-separator-line-left,
+.aboutme3-theme.profile-alt-theme .intro-separator-line-right {
+    background-color: #8c2945;
+}
+
+/* Intro separator dot color and border for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .intro-separator-dot {
+    background-color: #671c33;
+    border: 2px solid #8c2945;
+}
+
+/* Email button background and shadow for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .email-btn {
+    background: linear-gradient(135deg, #671c33, #8c2945);
+    box-shadow: 0 4px 10px rgb(103 28 51 / 20%);
+}
+
+/* =========================
+    About Me 4 Theme Alt Profile Colors
+    ========================= */
+
+/* Profile name color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .profile-name {
+    color: #6B46C1;
+}
+
+/* Student ID color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .student-id {
+    color: #805AD5;
+}
+
+/* Course info color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .course-info {
+    color: #9F7AEA;
+}
+
+/* Profile image border color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .profile-image,
+.aboutme4-theme.profile-alt-theme .profile-image-back {
+    border-color: #6B46C1;
+}
+
+/* Social link background for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .social-link {
+    background: linear-gradient(135deg, #6B46C1, #805AD5);
+    border: 2px solid transparent;
+}
+
+/* Intro separator line color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .intro-separator-line-left,
+.aboutme4-theme.profile-alt-theme .intro-separator-line-right {
+    background-color: #805AD5;
+}
+
+/* Intro separator dot color and border for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .intro-separator-dot {
+    background-color: #6B46C1;
+    border: 2px solid #805AD5;
+}
+
+/* Email button background and shadow for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .email-btn {
+    background: linear-gradient(135deg, #6B46C1, #805AD5);
+    box-shadow: 0 4px 10px rgb(107 70 193 / 20%);
+}
+
+/* =========================
+    Activities CTA Styles (Dark Theme)
+    ========================= */
+
+/* Activities CTA card background and border in dark theme */
+.activities-container.dark-theme .activities-cta {
+    background-color: #31271d;
+    border: 1px solid #a16e53;
+    margin-bottom: 20px;
+    padding: 50px;
+}
+
+/* CTA title color in dark theme */
+.activities-container.dark-theme .cta-title {
+    color: #f2f1ef;
+}
+
+/* CTA text color in dark theme */
+.activities-container.dark-theme .cta-text {
+    color: #e2d9c8;
+}
+
+/* CTA button hover effect */
+.cta-button:hover {
+    box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+    color: #31271d;
+    transform: translateY(-3px);
+}
+
+/* CTA button background and color in dark theme */
+.activities-container.dark-theme .cta-button {
+    background-color: #a16e53;
+    color: #f2f1ef;
+}
+
+/* Styled aside background and border in dark theme */
+.activities-container.dark-theme .styled-aside {
+    background-color: rgb(226 217 200 / 5%);
+    border: 1px solid #a16e53;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+    display: flex;
+    flex-direction: column;
+    float: right;
+    height: auto;
+    justify-content: flex-start;
+    margin-left: 20px;
+    margin-right: 5%;
+    margin-top:-15px;
+    padding: 20px;
+    position: relative;
+    width: 30% !important;
+    z-index: 1;
+}
+
+/* =========================
+    Activities Aside Card Styles (Dark Theme)
+    ========================= */
+
+/* Aside card background and border in dark theme */
+.activities-container.dark-theme .aside-card {
+    background-color: #58412c;
+    border-radius: 8px;
+    border-top: 4px solid #9b8e6b;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    min-height: calc(100% - 30px);
+    padding: 40px 25px;
+}
+
+/* Aside title border and color in dark theme */
+.activities-container.dark-theme .aside-title {
+    border-bottom: 1px solid rgb(161 110 83 / 30%);
+    color: #f2f1ef;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+}
+
+/* Upcoming list layout in dark theme */
+.activities-container.dark-theme .upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    height: 100%;
+    justify-content: flex-start;
+}
+
+/* Event icon background and color in dark theme */
+.activities-container.dark-theme .event-icon {
+    background-color: #a16e53; /* clay */
+    color: #f2f1ef; /* gray white */
+}
+
+/* Section title spacing in dark theme */
+.activities-container.dark-theme > .section-title {
+    margin-bottom: 30px; /* Increased from 10px for better spacing */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 100%;
+}
+
+/* =========================
+    About Me 3 Theme Alt Member Details Table
+    ========================= */
+
+/* Member details table header background for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .member-details-table th {
+    background: linear-gradient(135deg, #671c33, #8c2945);
+}
+
+/* Member details table cell background and color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .member-details-table td {
+    background-color: #f9f0f2;
+    color: #4a1825;
+}
+
+/* Profile image container rotating border for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .profile-image-container::after {
+    background: linear-gradient(45deg, transparent, rgb(103 28 51 / 10%), transparent);
+}
+
+/* =========================
+    About Me 4 Theme Alt Member Details Table
+    ========================= */
+
+/* Member details table header background for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .member-details-table th {
+    background: linear-gradient(135deg, #6B46C1, #805AD5);
+}
+
+/* Member details table cell background and color for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .member-details-table td {
+    background-color: #FAF5FF;
+    color: #553C9A;
+}
+
+/* Profile image container rotating border for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .profile-image-container::after {
+    background: linear-gradient(45deg, transparent, rgb(107 70 193 / 10%), transparent);
+}
+
+/* =========================
+    Activities CTA Shine Animation
+    ========================= */
+
+/* Shine animation for activities CTA on hover */
+.activities-cta:hover::before {
+    transform: skewX(-30deg) translateX(100%);
+}
+
+/* CTA shine background color in dark theme */
+.activities-container.dark-theme .activities-cta::before {
+    background-color: #a16e53;
+    opacity: 0.1;
+}
+
+/* Hide aside title underline in dark theme */
+.activities-container.dark-theme .aside-title::after {
+    display: none;
+}
+
+/* Upcoming list item border and spacing in dark theme */
+.activities-container.dark-theme .upcoming-list li {
+    border-bottom: 1px dashed rgb(161 110 83 / 30%);
+    margin-bottom: 0;
+    padding-bottom: 18px;
+}
+
+/* Event info heading color in dark theme */
+.activities-container.dark-theme .event-info h4 {
+    color: #ccad91;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* Event info paragraph color in dark theme */
+.activities-container.dark-theme .event-info p {
+    color: #e2d9c8;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* =========================
+    Profile Alt Theme Member Details Table Row Hover
+    ========================= */
+
+/* Highlight member details table row on hover for alt theme */
+.profile-alt-theme .member-details-table tr:hover td {
+    background-color: #dce8e6;
+    box-shadow: -5px 0 15px rgb(77 130 120 / 10%);
+}
+
+/* =========================
+    About Me 3 Theme Alt Member Details Table First Column
+    ========================= */
+
+/* First column background and color for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .member-details-table td:first-child {
+    background-color: #f9eef0;
+    color: #671c33;
+}
+
+/* =========================
+    About Me 4 Theme Alt Member Details Table First Column
+    ========================= */
+
+/* First column background for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .member-details-table td:first-child {
+    background-color: #F3EEFF;
+}
+
+/* =========================
+    Activities Upcoming List Last Child (Dark Theme)
+    ========================= */
+
+/* Remove border and padding from last upcoming list item in dark theme */
+.activities-container.dark-theme .upcoming-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* =========================
+    Member Details Table First Column Shine on Hover
+    ========================= */
+
+/* Show decorative left border on first column when row is hovered */
+.member-details-table tr:hover td:first-child::before {
+    opacity: 1;
+}
+
+/* =========================
+    About Me 3 Theme Alt Member Details Table First Column Border
+    ========================= */
+
+/* Decorative left border for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .member-details-table td:first-child::before {
+    background: linear-gradient(to bottom, #8c2945, transparent);
+}
+
+/* =========================
+    About Me 4 Theme Alt Member Details Table First Column Border
+    ========================= */
+
+/* Decorative left border for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .member-details-table td:first-child::before {
+    background: linear-gradient(to bottom, #805AD5, transparent);
+}
+
+/* =========================
+    Ringgit Malaysia Info Box Styles
+    ========================= */
+
+/* Special border and padding for Ringgit Malaysia info box */
+#ringgit-malaysia {
+    border-left: 3px solid #8B4513;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+/* Decorative icon before Ringgit Malaysia info box */
+#ringgit-malaysia::before {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B4513"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-10 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>') no-repeat center;
+    content: "";
+    height: 20px;
+    left: -10px;
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    z-index: 1;
+}
+
+/* Ringgit Malaysia term (dt) styles */
+#ringgit-malaysia dt {
+    color: #8B4513;
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    margin-top: 1.2rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Ringgit Malaysia description (dd) styles */
+#ringgit-malaysia dd {
+    border-left: 1px dotted #C19A6B;
+    color: #6b4226;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    margin-left: 0;
+    padding-left: 0.5rem;
+}
+
+/* Decorative underline for Ringgit Malaysia term on hover */
+#ringgit-malaysia dt::after {
+    background: #C19A6B;
+    bottom: -3px;
+    content: "";
+    display: block;
+    height: 2px;
+    left: 0;
+    position: absolute;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+/* Reduce margin for last Ringgit Malaysia description */
+#ringgit-malaysia dd:last-child {
+    margin-bottom: 0.5rem;
+}
+
+/* =========================
+    Info Panel Tab Selection Styles
+    ========================= */
+
+/* Highlight info panel when corresponding tab is checked */
+#milk-options-tab:checked ~ .info-container .milk-options-panel,
+#extra-shot-tab:checked ~ .info-container .extra-shot-panel,
+#price-legend-tab:checked ~ .info-container .price-legend-panel,
+#currency-tab:checked ~ .info-container .currency-panel {
+    animation: highlight 1s ease;
+    border-color: #bf9256;
+    box-shadow: 0 12px 25px rgb(191 146 86 / 15%);
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+/* Highlight info panel in layout container when tab is checked */
+#milk-options-tab:checked ~ .info-layout-container .milk-options-panel,
+#extra-shot-tab:checked ~ .info-layout-container .extra-shot-panel,
+#price-legend-tab:checked ~ .info-layout-container .price-legend-panel,
+#currency-tab:checked ~ .info-layout-container .currency-panel {
+    animation: highlight 1s ease;
+    border-color: #bf9256;
+    box-shadow: 0 12px 25px rgb(191 146 86 / 15%);
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+/* Highlight navigation label when tab is checked */
+#milk-options-tab:checked ~ .info-container .info-nav-list label[for="milk-options-tab"],
+#extra-shot-tab:checked ~ .info-container .info-nav-list label[for="extra-shot-tab"],
+#price-legend-tab:checked ~ .info-container .info-nav-list label[for="price-legend-tab"],
+#currency-tab:checked ~ .info-container .info-nav-list label[for="currency-tab"] {
+    background-color: #bf9256;
+    box-shadow: 0 5px 15px rgb(191 146 86 / 30%);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Highlight navigation label in layout container when tab is checked */
+#milk-options-tab:checked ~ .info-layout-container .quick-access-aside label[for="milk-options-tab"],
+#extra-shot-tab:checked ~ .info-layout-container .quick-access-aside label[for="extra-shot-tab"],
+#price-legend-tab:checked ~ .info-layout-container .quick-access-aside label[for="price-legend-tab"],
+#currency-tab:checked ~ .info-layout-container .quick-access-aside label[for="currency-tab"] {
+    background-color: #bf9256;
+    box-shadow: 0 5px 15px rgb(191 146 86 / 30%);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* =========================
+    Button and Select Hover Styles
+    ========================= */
+
+/* Button and select hover effect */
+button:hover,
+select:hover,
+
+/* Luxury button hover effect */
+.luxury-btn:hover {
+    border-color: rgb(204 173 145 / 80%);
+    color: #fff;
+    letter-spacing: 3.5px;
+}
+
+/* =========================
+    Intro Image Hover Effect
+    ========================= */
+
+/* Hover effect for intro images */
+.intro-image:hover {
+    box-shadow: 0 20px 40px rgb(0 0 0 / 20%);
+    transform: translateY(-5px) rotate(0deg);
+    z-index: 3;
+}
+
+/* =========================
+    News Item Hover Effect
+    ========================= */
+
+/* Hover effect for news item card */
+.news-item:hover {
+    box-shadow: 0 15px 30px rgb(0 0 0 / 15%);
+    transform: translateY(-10px);
+}
+
+/* =========================
+    Promotion Card Hover Effect
+    ========================= */
+
+/* Hover effect for promotion card */
+.promotion-card:hover {
+    border-color: rgb(204 173 145 / 50%);
+    box-shadow: 0 40px 70px rgb(0 0 0 / 35%);
+    transform: translateY(-6px);
+}
+
+/* =========================
+    Forgot Password Link Hover
+    ========================= */
+
+/* Hover effect for forgot password link */
+.forgot-password:hover {
+    color: #8c5e48;
+    text-decoration: underline;
+}
+
+/* =========================
+    Terms Link Hover
+    ========================= */
+
+/* Hover effect for terms link */
+.terms-link:hover {
+    border-bottom: 1px solid #bf9256;
+    color: #8c5e48;
+}
+
+/* =========================
+    Submit Button Hover
+    ========================= */
+
+/* Hover effect for submit button */
+.submit-btn:hover {
+    background: linear-gradient(135deg, #a16e53, #bf9256);
+    box-shadow: 0 6px 15px rgb(161 110 83 / 30%), 0 0 20px rgb(191 146 86 / 15%);
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+/* =========================
+    Reset Button Hover
+    ========================= */
+
+/* Hover effect for reset button */
+.reset-btn:hover {
+    background-color: rgb(49 39 29 / 3%);
+    border-color: rgb(49 39 29 / 40%);
+    transform: translateY(-2px);
+}
+
+/* =========================
+    Register Link Hover
+    ========================= */
+
+/* Hover effect for register link */
+.register-link:hover {
+    color: #8c5e48;
+    text-decoration: underline;
+}
+
+/* =========================
+    Terms Popup Close Button Hover
+    ========================= */
+
+/* Hover effect for terms popup close button */
+.terms-popup-close:hover {
+    color: #31271d;
+    transform: rotate(90deg);
+}
+
+/* =========================
+    Terms Popup Accept Button Hover
+    ========================= */
+
+/* Hover effect for accept button in terms popup */
+.terms-popup-accept:hover {
+    background: linear-gradient(135deg, #a16e53, #bf9256);
+    box-shadow: 0 4px 10px rgb(161 110 83 / 20%);
+    transform: translateY(-2px);
+}
+
+/* =========================
+    Help and Login Link Hover
+    ========================= */
+
+/* Hover effect for help and login links */
+.help-link:hover, .login-link:hover {
+    border-bottom: 1px solid #8c5e48;
+    color: #8c5e48;
+}
+
+/* =========================
+    Event Item Hover
+    ========================= */
+
+/* Hover effect for event item */
+.event-item:hover {
+    border-left-color: #bf9256;
+    box-shadow: 0 12px 25px rgb(0 0 0 / 8%);
+    transform: translateY(-5px);
+}
+
+/* =========================
+    File Label Hover
+    ========================= */
+
+/* Hover effect for file upload label */
+.file-label:hover {
+    background: linear-gradient(to right, #a67c45, #bf9256);
+    box-shadow: 0 4px 8px rgb(191 146 86 / 40%);
+}
+
+/* =========================
+    Menu Item Hover
+    ========================= */
+
+/* Hover effect for menu item card */
+.menu-item:hover {
+    border-color: rgb(204 173 145 / 40%);
+    box-shadow: 0 15px 30px rgb(0 0 0 / 10%);
+    transform: translateY(-8px);
+}
+
+/* =========================
+    Item Image Hover
+    ========================= */
+
+/* Hover effect for menu item image */
+.item-image:hover {
+    box-shadow: 0 10px 20px rgb(0 0 0 / 20%);
+    transform: translateY(-5px);
+}
+
+/* =========================
+    Info Panel Hover
+    ========================= */
+
+/* Hover effect for info panel */
+.info-panel:hover {
+    border-color: rgb(191 146 86 / 30%);
+    box-shadow: 0 12px 20px rgb(0 0 0 / 8%);
+    opacity: 1;
+    transform: translateY(-5px);
+}
+
+/* =========================
+    Info Nav Link Hover
+    ========================= */
+
+/* Hover effect for info navigation link */
+.info-nav-link:hover {
+    background-color: rgb(191 146 86 / 10%);
+    box-shadow: 0 5px 15px rgb(0 0 0 / 5%);
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    transform: translateY(-3px);
+}
+
+/* =========================
+    Footer Section Hover
+    ========================= */
+
+/* Hover effect for footer section card */
+.footer-section:hover {
+    border-color: #a88e60;
+    box-shadow: 0 5px 15px rgb(49 39 29 / 12%);
+    transform: translateY(-3px);
+}
+
+/* =========================
+    Gallery Acknowledgement Item Hover
+    ========================= */
+
+/* Hover effect for gallery acknowledgement item */
+.gallery-ack-item:hover {
+    box-shadow: 0 8px 20px rgb(0 0 0 / 15%);
+    transform: translateY(-5px);
+}
+
+/* =========================
+    Location Item Hover
+    ========================= */
+
+/* Hover effect for location item */
+.location-item:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================
+    Location Name Hover
+    ========================= */
+
+/* Hover effect for location name */
+.location-name:hover {
+    color: #d4b483;
+    text-decoration: underline;
+}
+
+/* =========================
+    Enhancement Link Hover
+    ========================= */
+
+/* Hover effect for enhancement link */
+.enhancement-link:hover {
+    background-color: #8B5A2B;
+    color: #fff;
+}
+
+/* =========================
+    Enhancement Card Hover
+    ========================= */
+
+/* Hover effect for enhancement card */
+.enhancement-card:hover {
+    box-shadow: 0 8px 25px rgb(0 0 0 / 15%);
+    transform: translateY(-5px);
+}
+
+/* =========================
+    Acknowledgement Resource Section Hover
+    ========================= */
+
+/* Hover effect for acknowledgement resource section */
+.ack-resource-section:hover {
+    box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
+    transform: translateY(-3px);
+}
+
+/* =========================
+    Dropdown Content Link Hover
+    ========================= */
+
+/* Hover effect for dropdown menu links */
+.dropdown-content a:hover {
+    background-color: rgb(204 173 145 / 15%);
+    color: #ccad91;
+}
+
+/* =========================
+    Login Button Hover
+    ========================= */
+
+/* Hover effect for login button in navbar */
+.login a:hover {
+    background-color: rgb(204 173 145 / 10%);
+    border-color: rgb(204 173 145 / 50%);
+}
+
+/* =========================
+    Scroll Top Button Hover
+    ========================= */
+
+/* Hover effect for scroll-to-top button */
+.scroll-top a:hover {
+    border-color: rgb(204 173 145 / 60%);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 15%);
+    transform: translateY(-5px);
+}
+
+/* =========================
+    Luxury Button Hover Animation
+    ========================= */
+
+/* Animate luxury button background on hover */
+.luxury-btn:hover::after {
+    height: 100%;
+}
+
+/* =========================
+    Submit Button Hover Animation
+    ========================= */
+
+/* Animate submit button highlight on hover */
+.submit-btn:hover::after {
+    opacity: 1;
+}
+
+/* =========================
+    Figure Frame Image Hover
+    ========================= */
+
+/* Slight zoom on gallery figure image hover */
+.figure-frame:hover img {
+    transform: scale(1.02);
+}
+
+/* =========================
+    Menu Item Decorative Border Hover
+    ========================= */
+
+/* Show decorative border on menu item hover */
+.menu-item:hover::before {
+    opacity: 1;
+}
+
+/* =========================
+    Item Image Caption Hover
+    ========================= */
+
+/* Show image caption overlay on hover */
+.item-image:hover figcaption {
+    bottom: 0;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+    Item Image Zoom Hover
+    ========================= */
+
+/* Zoom menu item image on hover */
+.item-image:hover img {
+    filter: brightness(0.85);
+    transform: scale(1.08);
+}
+
+/* =========================
+    Info Panel Decorative Border Hover
+    ========================= */
+
+/* Show decorative border on info panel hover */
+.info-panel:hover::before {
+    height: 100%;
+}
+
+/* =========================
+    Info Nav Link Shine Hover
+    ========================= */
+
+/* Animate info nav link background on hover */
+.info-nav-link:hover::before {
+    transform: translateX(100%);
+}
+
+/* =========================
+    Email Button Shine Hover
+    ========================= */
+
+/* Animate email button shine on hover */
+.email-btn:hover::before {
+    left: 100%;
+}
+
+/* Animate email button highlight on hover */
+.email-btn:hover::after {
+    opacity: 1;
+}
+
+/* =========================
+    Gallery Ack Image Zoom Hover
+    ========================= */
+
+/* Zoom gallery ack image on hover */
+.gallery-ack-item:hover img {
+    transform: scale(1.05);
+}
+
+/* =========================
+    Ack List and Resource Link Hover
+    ========================= */
+
+/* Hover effect for ack list and resource links */
+.ack-list a:hover, .ack-resource-section a:hover {
+    border-bottom: 1px solid #31271d;
+    color: #31271d;
+}
+
+/* =========================
+    Navbar Link Underline Hover
+    ========================= */
+
+/* Animate underline for navbar links on hover */
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* =========================
+    Login Button Image Hover
+    ========================= */
+
+/* Animate login button icon on hover */
+.login a:hover img {
+    transform: translateX(3px);
+}
+
+/* =========================
+    Scroll Top Button Highlight Hover
+    ========================= */
+
+/* Show highlight on scroll-to-top button hover */
+.scroll-top a:hover::before {
+    opacity: 1;
+}
+
+/* =========================
+    Statistics Table Row Hover
+    ========================= */
+
+/* Highlight statistics table row on hover */
+.statistics-table tbody tr:hover {
+    background-color: rgb(204 173 145 / 10%);
+}
+
+/* =========================
+    Menu Nav Underline Animation
+    ========================= */
+
+/* Animate underline for menu nav links on hover and active */
+.menu-nav a:hover::after,
+.menu-nav a.active::after {
+    width: 100%;
+}
+
+/* =========================
+    Options List Numbered Badge Hover
+    ========================= */
+
+/* Animate options list numbered badge on hover */
+.options-list li:hover::before {
+    box-shadow: 0 3px 8px rgb(191 146 86 / 30%);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* =========================
+    Footer Section Link Hover
+    ========================= */
+
+/* Footer section link color on hover */
+.footer-section ul li a:hover {
+    color: #ccb693;
+    transform: none;
+}
+
+/* Footer section link icon color and movement on hover */
+.footer-section ul li a:hover i {
+    color: #ccb693;
+    transform: translateX(2px);
+}
+
+/* Footer section link underline on hover */
+.footer-section ul li a:hover::after {
+    background-color: #ccb693;
+    width: 70%;
+}
+
+/* =========================
+    Dropdown Content Animation
+    ========================= */
+
+/* Animate dropdown content on hover */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(5px) translateX(-50%);
+    visibility: visible;
+}
+
+/* =========================
+    News Item Date Hover
+    ========================= */
+
+/* Animate news date badge on news item hover */
+.news-item:hover .news-date {
+    transform: translateX(5px);
+}
+
+/* =========================
+    Login Form Button Hover
+    ========================= */
+
+/* Login form submit button hover effect */
+.login-form .submit-btn:hover {
+    background: linear-gradient(135deg, #a16e53, #bf9256);
+    box-shadow: 0 6px 15px rgb(161 110 83 / 30%), 0 0 20px rgb(191 146 86 / 15%);
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+/* Login form reset button hover effect */
+.login-form .reset-btn:hover {
+    background-color: rgb(49 39 29 / 3%);
+    border-color: rgb(49 39 29 / 40%);
+    transform: translateY(-2px);
+}
+
+/* =========================
+    Center Highlights Event Item Hover
+    ========================= */
+
+/* Highlight event item in center highlights container on hover */
+.center-highlights-container .event-item:hover {
+    box-shadow: 0 15px 30px rgb(0 0 0 / 10%);
+    transform: translateY(-8px);
+}
+
+/* =========================
+    Lightbox Close Button Hover
+    ========================= */
+
+/* Lightbox close button hover effect */
+.lightbox .close-btn:hover {
+    color: #fff;
+    cursor: url('../styles/images/bean_cursor.png') 8 8, auto;
+    transform: scale(1.1);
+}
+
+/* =========================
+    Profile Image Flip on Hover
+    ========================= */
+
+/* Flip profile image on hover */
+.profile-image-container:hover .profile-image-inner {
+    transform: rotateY(180deg);
+}
+
+/* =========================
+    Profile Alt Theme Social Link Hover
+    ========================= */
+
+/* Social link hover effect for alt theme */
+.profile-alt-theme .social-link:hover {
+    background: linear-gradient(135deg, #4d8278, #6ca097);
+    border-color: #245b4d;
+    box-shadow: 0 5px 15px rgb(77 130 120 / 30%);
+}
+
+/* Email button hover effect for alt theme */
+.profile-alt-theme .email-btn:hover {
+    box-shadow: 0 6px 15px rgb(77 130 120 / 30%);
+}
+
+/* =========================
+    Gallery Ack Caption Hover
+    ========================= */
+
+/* Show gallery ack caption on hover */
+.gallery-ack-item:hover .gallery-ack-caption {
+    transform: translateY(0);
+}
+
+/* =========================
+    News Item Title Underline Hover
+    ========================= */
+
+/* Animate news item title underline on hover */
+.news-item:hover .news-item-title::after {
+    width: 100%;
+}
+
+/* =========================
+    Login Form Submit Button Shine Hover
+    ========================= */
+
+/* Show shine effect on login form submit button hover */
+.login-form .submit-btn:hover::after {
+    opacity: 1;
+}
+
+/* =========================
+    Gallery Figure Image Zoom Hover
+    ========================= */
+
+/* Slight zoom on gallery figure image hover */
+.gallery-figure .figure-frame:hover img {
+    transform: scale(1.02);
+}
+
+/* =========================
+    Dropdown Content List Item Animation Delay
+    ========================= */
+
+/* Animation delay for dropdown content list items */
+.dropdown:hover .dropdown-content li:nth-child(1) { transition-delay: 0.1s; }
+.dropdown:hover .dropdown-content li:nth-child(2) { transition-delay: 0.15s; }
+.dropdown:hover .dropdown-content li:nth-child(3) { transition-delay: 0.2s; }
+.dropdown:hover .dropdown-content li:nth-child(4) { transition-delay: 0.25s; }
+
+/* =========================
+    About Me 3 Theme Alt Social Link Hover
+    ========================= */
+
+/* Social link hover effect for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .social-link:hover {
+    background: linear-gradient(135deg, #8c2945, #4a1825);
+    border-color: #671c33;
+    box-shadow: 0 5px 15px rgb(103 28 51 / 30%);
+}
+
+/* Email button hover effect for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .email-btn:hover {
+    box-shadow: 0 6px 15px rgb(103 28 51 / 30%);
+}
+
+/* =========================
+    About Me 4 Theme Alt Social Link Hover
+    ========================= */
+
+/* Social link hover effect for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .social-link:hover {
+    background: linear-gradient(135deg, #805AD5, #9F7AEA);
+    border-color: #6B46C1;
+    box-shadow: 0 5px 15px rgb(107 70 193 / 30%);
+}
+
+/* Email button hover effect for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .email-btn:hover {
+    box-shadow: 0 6px 15px rgb(107 70 193 / 30%);
+}
+
+/* =========================
+    Activities CTA Button Hover (Dark Theme)
+    ========================= */
+
+/* CTA button hover effect in dark theme */
+.activities-container.dark-theme .cta-button:hover {
+    background-color: #9b8e6b;
+    color: #f2f1ef;
+}
+
+/* =========================
+    About Me 3 Theme Alt Member Details Table Row Hover
+    ========================= */
+
+/* Highlight member details table row on hover for aboutme3 alt theme */
+.aboutme3-theme.profile-alt-theme .member-details-table tr:hover td {
+    background-color: #f9eef0;
+    box-shadow: -5px 0 15px rgb(103 28 51 / 10%);
+}
+
+/* =========================
+    About Me 4 Theme Alt Member Details Table Row Hover
+    ========================= */
+
+/* Highlight member details table row on hover for aboutme4 alt theme */
+.aboutme4-theme.profile-alt-theme .member-details-table tr:hover td {
+    background-color: #F3EEFF;
+    box-shadow: -5px 0 15px rgb(107 70 193 / 10%);
+}
+
+/* =========================
+    Ringgit Malaysia Term Underline Hover
+    ========================= */
+
+/* Animate underline for Ringgit Malaysia term on hover */
+#ringgit-malaysia dt:hover::after {
+    width: 100%;
+}
+
+/* YouTube link styling in footer */
+.footer-bottom .youtube-link {
+    display: inline-block;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #a16e53, #ccad91);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(110, 64, 41, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-bottom .youtube-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.4s;
+}
+
+.footer-bottom .youtube-link i {
+    color: #ffffff;
+    margin-right: 8px;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.footer-bottom .youtube-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(110, 64, 41, 0.4);
+    background: linear-gradient(135deg, #bf9256, #a16e53);
+}
+
+.footer-bottom .youtube-link:hover::after {
+    left: 100%;
+}
