@@ -14,7 +14,6 @@
     include 'includes/loading_screen.inc';
 ?>
 
-
     <!-- ==== Main Content ==== -->
     <main>
         <?php

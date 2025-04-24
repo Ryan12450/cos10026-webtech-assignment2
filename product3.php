@@ -14,9 +14,6 @@
     include 'includes/loading_screen.inc';
 ?>
 
-
-        <!-- ==== End Navigation Bar ==== -->
-
         <!-- ==== Main Content ==== -->
         <main>
             <div>

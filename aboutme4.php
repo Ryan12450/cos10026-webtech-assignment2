@@ -11,7 +11,6 @@
     include 'includes/nav.inc';
 ?>
 
-
     <!-- ==== Main Content ==== -->
     <main>
         <?php
