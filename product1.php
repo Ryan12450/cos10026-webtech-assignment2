@@ -64,6 +64,30 @@
                             <span class="member-price">MP: RM8.90</span>
                             <span class="normal-price">NP: RM10.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="americano">
+                            <input type="hidden" name="product_name" value="Americano">
+                            <input type="hidden" name="product_price" value="10.90">
+                            <input type="hidden" name="product_image" value="images/Americano.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-americano">Quantity:</label>
+                                <input type="number" id="quantity-americano" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-americano">Milk Option:</label>
+                                <select id="milk-americano" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </article>
                 <!-- End Americano -->
@@ -85,6 +109,30 @@
                             <span class="member-price">MP: RM10.90</span>
                             <span class="normal-price">NP: RM12.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="latte">
+                            <input type="hidden" name="product_name" value="Latte">
+                            <input type="hidden" name="product_price" value="12.90">
+                            <input type="hidden" name="product_image" value="images/Latte.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-latte">Quantity:</label>
+                                <input type="number" id="quantity-latte" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-latte">Milk Option:</label>
+                                <select id="milk-latte" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </article>
                 <!-- End Latte -->
@@ -106,6 +154,30 @@
                             <span class="member-price">MP: RM11.90</span>
                             <span class="normal-price">NP: RM13.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="cappuccino">
+                            <input type="hidden" name="product_name" value="Cappuccino">
+                            <input type="hidden" name="product_price" value="13.90">
+                            <input type="hidden" name="product_image" value="images/Cappuccino-ColdFoam.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-cappuccino">Quantity:</label>
+                                <input type="number" id="quantity-cappuccino" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-cappuccino">Milk Option:</label>
+                                <select id="milk-cappuccino" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </article>
                 <!-- End Cappuccino -->
@@ -127,6 +199,30 @@
                             <span class="member-price">MP: RM10.90</span>
                             <span class="normal-price">NP: RM12.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="aerocano">
+                            <input type="hidden" name="product_name" value="Aerocano">
+                            <input type="hidden" name="product_price" value="12.90">
+                            <input type="hidden" name="product_image" value="images/Aerocano.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-aerocano">Quantity:</label>
+                                <input type="number" id="quantity-aerocano" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-aerocano">Milk Option:</label>
+                                <select id="milk-aerocano" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </article>
                 <!-- End Aerocano -->
@@ -148,6 +244,30 @@
                             <span class="member-price">MP: RM12.90</span>
                             <span class="normal-price">NP: RM14.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="aerolatte">
+                            <input type="hidden" name="product_name" value="Aero-latte">
+                            <input type="hidden" name="product_price" value="14.90">
+                            <input type="hidden" name="product_image" value="images/Aero-latte.jpg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-aerolatte">Quantity:</label>
+                                <input type="number" id="quantity-aerolatte" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-aerolatte">Milk Option:</label>
+                                <select id="milk-aerolatte" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </article>
                 <!-- End Aero-latte -->
@@ -316,10 +436,12 @@
             <!-- == End Additional Information Section == -->
         </section>
         <!-- = End Main Menu Content Area = -->
-    </div>
-    <!-- == End Menu Page Layout == -->
-</main>
-<!-- ==== End Main Content ==== -->
+        
+        </div>
+        
+        <?php include 'includes/scroll_top.inc'; ?>
+    </main>
+    <!-- ==== End Main Content ==== -->
 
 <!-- ==== Lightboxes for Product Images ==== -->
 <?php
@@ -362,9 +484,6 @@ include 'includes/lightbox.inc';
 <!-- ==== End Lightboxes ==== -->
 
 <?php
-    // Include the scroll to top button
-    include 'includes/scroll_top.inc';
-    
     // Include the footer
     include 'includes/footer.inc';
 ?>

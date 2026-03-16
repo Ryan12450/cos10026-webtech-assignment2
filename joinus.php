@@ -1,8 +1,24 @@
 <?php
+    // Start session for authentication
+    session_start();
+    
+    // Include authentication utilities
+    require_once 'includes/auth.inc.php';
+    
     // Page-specific variables
     $pageTitle = 'Join Us - Brew & Go. Coffee';
     $pageDescription = 'Brew & Go. Coffee - Join our team. Explore career opportunities at our coffee shop.';
     $loadingText = 'Life Begins After Coffee.';
+
+    // Check if user is logged in
+    $isLoggedIn = is_user_logged_in();
+    
+    // Handle reset action - just redirect to clear form
+    if (isset($_GET['reset']) && $_GET['reset'] == '1') {
+        // Redirect to clear the URL parameters
+        header("Location: joinus.php");
+        exit;
+    }
 
     // Include the header
     include 'includes/header.inc';
@@ -103,7 +119,19 @@
                     <!-- = End Contact Information Card = -->
 
                     <!-- = Application Form = -->
-                    <form class="login-form registration-form" action="mailto:104383323@students.swinburne.edu.my" method="post" enctype="text/plain">
+                    <?php if (!$isLoggedIn): ?>
+                    <!-- Authentication Required Message -->
+                    <div class="registration-form">
+                        <h3 class="form-title">Authentication Required</h3>
+                        <p class="form-subtitle">You need to be logged in to apply</p>
+                        
+                        <div class="login-notice">
+                            <p>Please <a href="login.php" class="login-link">log in</a> to your account to submit a job application.</p>
+                            <p>Don't have an account? <a href="registration.php" class="register-link">Register now</a> to get started.</p>
+                        </div>
+                    </div>
+                    <?php else: ?>
+                    <form action="joinus_process.php" method="POST" class="registration-form" enctype="multipart/form-data" autocomplete="off">
                         <h3 class="form-title">Application Form</h3>
                         <p class="form-subtitle">Join our passionate team of coffee enthusiasts</p>
                         
@@ -191,44 +219,27 @@
                         </fieldset>
                         
                         <div class="form-group">
-                            <div class="file-upload-container">
-                                <label for="cv" class="file-upload-label">
-                                    <i class="fas fa-file-pdf file-upload-icon"></i>
-                                    Upload CV (PDF/DOC only)
-                                </label>
-                                <div class="custom-file-upload">
-                                    <input type="file" id="cv" name="cv" accept=".pdf, .doc, .docx" required class="file-input">
-                                    <label for="cv" class="file-label">
-                                        <i class="fas fa-upload"></i>
-                                        <span>Choose File</span>
-                                    </label>
-                                    <span class="file-name">No file chosen</span>
-                                </div>
-                            </div>
+                            <label for="cv" class="file-label">
+                                <i class="fas fa-file-pdf"></i>
+                                Upload CV (PDF/DOC only)
+                            </label>
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required class="file-input">
                         </div>
                         
                         <div class="form-group">
-                            <div class="file-upload-container">
-                                <label for="photo" class="file-upload-label">
-                                    <i class="fas fa-image file-upload-icon"></i>
-                                    Upload Photo (Max 200KB, Image only)
-                                </label>
-                                <div class="custom-file-upload">
-                                    <input type="file" id="photo" name="photo" accept="image/*" required class="file-input">
-                                    <label for="photo" class="file-label">
-                                        <i class="fas fa-upload"></i>
-                                        <span>Choose File</span>
-                                    </label>
-                                    <span class="file-name">No file chosen</span>
-                                </div>
-                            </div>
+                            <label for="photo" class="file-label">
+                                <i class="fas fa-image"></i>
+                                Upload Photo (Max 1MB, Image only)
+                            </label>
+                            <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.gif" required class="file-input">
                         </div>
                         
                         <div class="form-actions">
                             <button type="submit" class="submit-btn">SUBMIT</button>
-                            <button type="reset" class="reset-btn">CLEAR FORM</button>
+                            <a href="joinus.php?reset=1" class="reset-btn">CLEAR FORM</a>
                         </div>
                     </form>
+                    <?php endif; ?>
                     <!-- = End Application Form = -->
                 </div>
             </div>

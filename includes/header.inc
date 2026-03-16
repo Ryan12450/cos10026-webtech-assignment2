@@ -24,14 +24,12 @@
     <link rel="shortcut icon" href="images/logo.png" type="image/png" />
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/style.css?v=<?php echo time(); ?>" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
   </head>
 
-  <body>
-    <?php include 'loading_screen.inc'; ?>
-  </body>
+  <body></body>
 </html>

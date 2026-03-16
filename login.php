@@ -1,8 +1,23 @@
 <?php
+    // Check for remember me cookie and redirect if valid
+    session_start();
+    
+    // If user already has valid login cookies, auto-fill the form
+    $savedLoginId = isset($_COOKIE['remember_user']) ? $_COOKIE['remember_user'] : '';
+    
     // Page-specific variables
     $pageTitle = 'Member Login - Brew & Go. Coffee';
     $pageDescription = 'Brew & Go. Coffee - Login to your premium membership. Access exclusive benefits and offers.';
     $loadingText = 'Crafted to Awaken Your Senses.';
+    
+    // Check if already logged in
+    if (isset($_SESSION['user_id'])) {
+        // Redirect to homepage or intended destination if already logged in
+        $redirect_url = isset($_SESSION['login_redirect']) ? $_SESSION['login_redirect'] : 'index.php';
+        unset($_SESSION['login_redirect']);
+        header("Location: $redirect_url");
+        exit();
+    }
 
     // Include the header
     include 'includes/header.inc';
@@ -117,14 +132,30 @@
                         </div>
                     </div>
                     
-                    <form class="login-form registration-form" action="mailto:104383323@students.swinburne.edu.my" method="post" enctype="text/plain">
+                    <form class="login-form registration-form" action="login_process.php" method="post">
                         <h3 class="form-title">Login to Your Account</h3>
                         <p class="login-subtitle">Welcome back! Please enter your credentials</p>
+                        
+                        <?php
+                        if (isset($_SESSION['login_error'])) {
+                            echo '<div class="login-error">' . $_SESSION['login_error'] . '</div>';
+                            unset($_SESSION['login_error']);
+                        }
+                        if (isset($_SESSION['reset_success'])) {
+                            echo '<div class="login-success">' . $_SESSION['reset_success'] . '</div>';
+                            unset($_SESSION['reset_success']);
+                        }
+                        if (isset($_SESSION['login_message'])) {
+                            echo '<div class="login-message">' . $_SESSION['login_message'] . '</div>';
+                            unset($_SESSION['login_message']);
+                        }
+                        ?>
                         
                         <div class="form-group">
                             <div class="input-container">
                                 <input type="text" id="loginId" name="loginId" placeholder=" " 
-                                       maxlength="10" pattern="[A-Za-z]+" title="Alphabetical characters only (max 10 characters)" required>
+                                       maxlength="10" pattern="[A-Za-z]+" title="Alphabetical characters only (max 10 characters)" required
+                                       value="<?php echo htmlspecialchars($savedLoginId); ?>">
                                 <label for="loginId">Login ID</label>
                             </div>
                         </div>
@@ -135,7 +166,7 @@
                                        maxlength="25" pattern="[A-Za-z]+" title="Alphabetical characters only" required>
                                 <label for="password">Password</label>
                             </div>
-                            <a href="#" class="forgot-password">Forgot your password?</a>
+                            <a href="forgot_password.php" class="forgot-password">Forgot your password?</a>
                         </div>
                         
                         <div class="form-checkbox">

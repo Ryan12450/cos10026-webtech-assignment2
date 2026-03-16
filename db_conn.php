@@ -1,7 +1,7 @@
 <?php
-$servername = "localhost:3307";
+$servername = "localhost";
 $username = "root";
-$password = "honghong124507!";
+$password = "";
 $dbname = "coffee_shop_db";
 
 $conn = mysqli_connect($servername, $username, $password);

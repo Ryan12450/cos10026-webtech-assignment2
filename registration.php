@@ -120,7 +120,7 @@
                     <!-- = End Membership Benefits Card = -->
 
                     <!-- = Registration Form = -->
-                    <form class="login-form registration-form" action="mailto:104383323@students.swinburne.edu.my" method="post" enctype="text/plain">
+                    <form action="registration_process.php" method="POST" class="registration-form">
                         <h3 class="form-title">Membership Registration</h3>
                         <p class="form-subtitle">Join our coffee lover community</p>
                         
@@ -161,8 +161,7 @@
                             <legend>Account Details</legend>
                             <div class="form-group">
                                 <div class="input-container">
-                                    <input type="text" id="loginId" name="loginId" placeholder=" " 
-                                           maxlength="10" pattern="[A-Za-z]+" title="Alphabetical characters only (max 10 characters)" required>
+                                    <input type="text" id="loginId" name="loginId" placeholder=" " required maxlength="10">
                                     <label for="loginId">Login ID</label>
                                 </div>
                             </div>
@@ -170,10 +169,18 @@
                             <div class="form-group">
                                 <div class="input-container">
                                     <input type="password" id="password" name="password" placeholder=" " 
-                                           maxlength="25" pattern="[A-Za-z]+" title="Alphabetical characters only" required>
+                                           maxlength="25" pattern="[A-Za-z]{8,25}" title="Alphabetical characters only (8-25 characters)" required>
                                     <label for="password">Password</label>
                                 </div>
-                                <span class="password-info">Alphabetical characters only (max 25 characters)</span>
+                                <span class="password-info">Password must be 8-25 alphabetical characters (A-Z, a-z) only.</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="input-container">
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder=" " 
+                                           maxlength="25" pattern="[A-Za-z]{8,25}" title="Alphabetical characters only (8-25 characters)" required>
+                                    <label for="confirmPassword">Confirm Password</label>
+                                </div>
                             </div>
                         </fieldset>
                         

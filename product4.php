@@ -65,6 +65,30 @@
                             <span class="member-price">MP: RM7.90</span>
                             <span class="normal-price">NP: RM9.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_americano">
+                            <input type="hidden" name="product_name" value="Hot Americano">
+                            <input type="hidden" name="product_price" value="9.90">
+                            <input type="hidden" name="product_image" value="images/Americano_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-americano">Quantity:</label>
+                                <input type="number" id="quantity-hot-americano" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-americano">Milk Option:</label>
+                                <select id="milk-hot-americano" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Americano -->
@@ -86,6 +110,30 @@
                             <span class="member-price">MP: RM9.90</span>
                             <span class="normal-price">NP: RM11.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_latte">
+                            <input type="hidden" name="product_name" value="Hot Latte">
+                            <input type="hidden" name="product_price" value="11.90">
+                            <input type="hidden" name="product_image" value="images/Latte_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-latte">Quantity:</label>
+                                <input type="number" id="quantity-hot-latte" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-latte">Milk Option:</label>
+                                <select id="milk-hot-latte" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Latte -->
@@ -107,6 +155,30 @@
                             <span class="member-price">MP: RM10.90</span>
                             <span class="normal-price">NP: RM12.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_butterscotch_latte">
+                            <input type="hidden" name="product_name" value="Hot Butterscotch Latte">
+                            <input type="hidden" name="product_price" value="12.90">
+                            <input type="hidden" name="product_image" value="images/Butterscotch_Latte_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-butterscotch-latte">Quantity:</label>
+                                <input type="number" id="quantity-hot-butterscotch-latte" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-butterscotch-latte">Milk Option:</label>
+                                <select id="milk-hot-butterscotch-latte" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Butterscotch Latte -->
@@ -128,6 +200,30 @@
                             <span class="member-price">MP: RM10.90</span>
                             <span class="normal-price">NP: RM12.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_cappuccino">
+                            <input type="hidden" name="product_name" value="Hot Cappuccino">
+                            <input type="hidden" name="product_price" value="12.90">
+                            <input type="hidden" name="product_image" value="images/Cappuccino_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-cappuccino">Quantity:</label>
+                                <input type="number" id="quantity-hot-cappuccino" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-cappuccino">Milk Option:</label>
+                                <select id="milk-hot-cappuccino" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Cappuccino -->
@@ -149,6 +245,30 @@
                             <span class="member-price">MP: RM12.90</span>
                             <span class="normal-price">NP: RM14.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_chocolate">
+                            <input type="hidden" name="product_name" value="Hot Chocolate">
+                            <input type="hidden" name="product_price" value="14.90">
+                            <input type="hidden" name="product_image" value="images/Chocolate_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-chocolate">Quantity:</label>
+                                <input type="number" id="quantity-hot-chocolate" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-chocolate">Milk Option:</label>
+                                <select id="milk-hot-chocolate" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Chocolate -->
@@ -170,6 +290,30 @@
                             <span class="member-price">MP: RM12.90</span>
                             <span class="normal-price">NP: RM14.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_yuri_matcha">
+                            <input type="hidden" name="product_name" value="Hot Yuri Matcha">
+                            <input type="hidden" name="product_price" value="14.90">
+                            <input type="hidden" name="product_image" value="images/Yuri_Matcha_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-yuri-matcha">Quantity:</label>
+                                <input type="number" id="quantity-hot-yuri-matcha" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-yuri-matcha">Milk Option:</label>
+                                <select id="milk-hot-yuri-matcha" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Matcha -->
@@ -191,6 +335,30 @@
                             <span class="member-price">MP: RM12.90</span>
                             <span class="normal-price">NP: RM14.90</span>
                         </div>
+                        <form action="cart_handler.php" method="post">
+                            <input type="hidden" name="action" value="add">
+                            <input type="hidden" name="product_id" value="hot_houjicha">
+                            <input type="hidden" name="product_name" value="Hot Houjicha">
+                            <input type="hidden" name="product_price" value="14.90">
+                            <input type="hidden" name="product_image" value="images/Houjicha_Hot.jpeg">
+                            
+                            <div class="quantity-selector">
+                                <label for="quantity-hot-houjicha">Quantity:</label>
+                                <input type="number" id="quantity-hot-houjicha" name="quantity" value="1" min="1" max="10">
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <label for="milk-hot-houjicha">Milk Option:</label>
+                                <select id="milk-hot-houjicha" name="milk_option">
+                                    <option value="Regular">Regular</option>
+                                    <option value="Oat Milk">Oat Milk (+RM2)</option>
+                                    <option value="Soy Milk">Soy Milk (+RM2)</option>
+                                    <option value="Almond Milk">Almond Milk (+RM2)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <!-- End Hot Houjicha -->

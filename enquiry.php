@@ -12,6 +12,15 @@
 
     // Include the loading screen
     include 'includes/loading_screen.inc';
+    
+    // Include database connection
+    require_once 'includes/database.inc';
+    
+    // Include anti-spam functions
+    require_once 'includes/anti_spam.inc.php';
+    
+    // Check if user's IP is blocked
+    $block_time = is_ip_blocked();
 ?>
 
     <!-- ==== Main Content ==== -->
@@ -97,8 +106,19 @@
                     </div>
                     <!-- = End Contact Information Card = -->
 
+                    <?php if ($block_time !== false): ?>
+                    <div class="blocked-message">
+                        <div class="error-message">
+                            <i class="fas fa-ban"></i>
+                            <h3>Access Temporarily Restricted</h3>
+                            <p>We've detected unusual activity from your IP address. To protect our services from spam, access to the enquiry form has been temporarily restricted.</p>
+                            <p>Please try again in <strong><?php echo $block_time; ?> minute<?php echo $block_time > 1 ? 's' : ''; ?></strong>.</p>
+                            <p>If you believe this is an error, please contact us directly via phone or email.</p>
+                        </div>
+                    </div>
+                    <?php else: ?>
                     <!-- = Enquiry Form = -->
-                    <form class="login-form registration-form" action="mailto:104383323@students.swinburne.edu.my" method="post" enctype="text/plain">
+                    <form action="enquiry_process.php" method="POST" class="registration-form">
                         <h3 class="form-title">Enquiry Form</h3>
                         <p class="form-subtitle">Ask us anything about our coffee or services</p>
                         
@@ -209,6 +229,7 @@
                         </div>
                     </form>
                     <!-- = End Enquiry Form = -->
+                    <?php endif; ?>
                 </div>
             </div>
         </section>
